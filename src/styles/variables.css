@@ -1,0 +1,44 @@
+/* Χρώματα, γωνίες, gradients και σκιές του site.
+   Αλλάζεις ένα χρώμα ΕΔΩ και αλλάζει παντού (μέσω Tailwind: bg-primary, text-accent κ.λπ.). */
+
+:root {
+  --radius: 1rem;
+
+  /* Βάση */
+  --void: oklch(0.11 0.03 265);
+  --background: oklch(0.14 0.035 262);
+  --foreground: oklch(0.96 0.01 250);
+  --card: oklch(0.19 0.04 260 / 0.6);
+  --card-foreground: oklch(0.96 0.01 250);
+  --popover: oklch(0.19 0.04 260);
+  --popover-foreground: oklch(0.96 0.01 250);
+
+  /* Βασικά χρώματα: primary = πορτοκαλί (thrust), accent = γαλάζιο (plasma) */
+  --primary: oklch(0.72 0.19 50);
+  --primary-foreground: oklch(0.14 0.035 262);
+  --secondary: oklch(0.24 0.05 258);
+  --secondary-foreground: oklch(0.96 0.01 250);
+  --muted: oklch(0.22 0.04 260);
+  --muted-foreground: oklch(0.7 0.03 255);
+  --accent: oklch(0.82 0.13 200);
+  --accent-foreground: oklch(0.14 0.035 262);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  /* Περιγράμματα & φόρμες */
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.15);
+  --ring: oklch(0.72 0.19 50);
+
+  /* Θέμα EUROAVIA */
+  --thrust: oklch(0.72 0.19 50);
+  --plasma: oklch(0.82 0.13 200);
+  --logo-tile: oklch(0.97 0.005 250);
+
+  /* Gradients & glow */
+  --gradient-thrust: linear-gradient(135deg, var(--thrust), oklch(0.65 0.22 30));
+  --gradient-plasma: linear-gradient(135deg, var(--plasma), oklch(0.6 0.15 250));
+  --gradient-text: linear-gradient(100deg, var(--foreground) 20%, var(--plasma) 60%, var(--thrust) 95%);
+  --shadow-glow-thrust: 0 0 60px -10px color-mix(in oklab, var(--thrust) 60%, transparent);
+  --shadow-glow-plasma: 0 0 60px -10px color-mix(in oklab, var(--plasma) 60%, transparent);
+}

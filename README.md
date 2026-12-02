@@ -21,6 +21,67 @@ npm i
 npm run dev
 ```
 
+## Δομή του project
+
+```
+src/
+├── routes/                 ← μόνο σύνδεση URL → σελίδα (file-based routing)
+│   ├── __root.tsx          ← κέλυφος HTML, <head>, 404/error
+│   └── index.tsx           ← "/" → pages/HomePage
+├── pages/                  ← μία σελίδα = ένας φάκελος
+│   ├── HomePage/
+│   │   ├── HomePage.tsx    ← μόνο η σειρά των sections
+│   │   ├── HeroSection/
+│   │   │   ├── HeroSection.tsx
+│   │   │   └── HeroSection.css
+│   │   └── …Section/
+│   ├── NotFoundPage/
+│   └── ErrorPage/
+├── components/
+│   ├── common/             ← μικρά κοινά κομμάτια (SectionHead, Highlight, Starfield)
+│   ├── layout/             ← Header, Footer
+│   └── ui/                 ← shadcn/ui βιβλιοθήκη
+├── data/                   ← ΟΛΑ τα κείμενα, λεζάντες, εικόνες και IDs
+│   ├── siteData.ts         ← μενού, επικοινωνία, footer, IDs ενοτήτων
+│   └── homeData.ts         ← περιεχόμενο αρχικής, ένα export ανά section
+├── styles/
+│   ├── global.css          ← Tailwind, κοινά utilities, @import των CSS των components
+│   └── variables.css       ← χρώματα, gradients, σκιές
+├── hooks/                  ← useReveal, use-mobile
+├── assets/img/             ← εικόνες
+└── lib/                    ← βοηθητικές συναρτήσεις
+```
+
+### Πού αλλάζω τι
+
+| Θέλω να… | Αρχείο |
+| --- | --- |
+| αλλάξω ένα κείμενο, μια λεζάντα ή μια εικόνα | `src/data/homeData.ts` ή `src/data/siteData.ts` |
+| προσθέσω νέο/χορηγό/χρονιά στο ιστορικό | στη λίστα του αντίστοιχου section στο `homeData.ts` |
+| αλλάξω ένα χρώμα παντού | `src/styles/variables.css` |
+| αλλάξω τη διάταξη ενός section | `src/pages/HomePage/<Section>/<Section>.tsx` |
+| αλλάξω τη σειρά των sections | `src/pages/HomePage/HomePage.tsx` |
+
+### Στυλ
+
+Η διάταξη γράφεται με **Tailwind classes** μέσα στα `.tsx`. Ό,τι δεν εκφράζεται εύκολα
+με Tailwind (animations κ.λπ.) μπαίνει σε `<Component>.css` **δίπλα στο component**.
+Κάθε νέο `.css` δηλώνεται με μία γραμμή `@import` στο `src/styles/global.css`
+(έτσι φορτώνεται σωστά και στο server-side rendering).
+
+### Νέο section στην αρχική
+
+1. Φάκελος `src/pages/HomePage/FooSection/` με `FooSection.tsx` (και `FooSection.css` αν χρειάζεται).
+2. Τα κείμενά του σε `export const fooData = { … }` στο `src/data/homeData.ts`.
+3. Αν έχει `id`, πρόσθεσέ το στο `SECTION_IDS` του `src/data/siteData.ts`.
+4. Βάλ' το στη σωστή θέση μέσα στο `HomePage.tsx`.
+
+### Νέα σελίδα
+
+1. `src/pages/FooPage/FooPage.tsx` (+ φάκελοι για τα sections της).
+2. `src/data/fooData.ts` για τα κείμενα.
+3. `src/routes/foo.tsx` που απλώς φορτώνει το `FooPage` (βλ. `src/routes/README.md`).
+
 ## Built with
 
 - TanStack Start

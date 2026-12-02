@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep images as real files in src/assets (no CDN pointer files) so the site runs anywhere. Keep @lovable.dev/vite-tanstack-config in vite.config.ts: Lovable publishing needs its dist/ output, and it is a public npm package that also works locally.
+- Structure: `src/routes/*` only map URLs to pages (thin files). Page UI lives in `src/pages/<Page>/`, one folder per section with its `.tsx` and optional `.css` side by side; every component `.css` is registered with an `@import` in `src/styles/global.css`. All user-facing text, captions, images and section IDs live in `src/data/`. Shared pieces go in `src/components/common` and `src/components/layout`. See README.md → "Δομή του project".

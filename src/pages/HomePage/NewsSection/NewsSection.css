@@ -1,0 +1,7 @@
+/* NewsSection — ειδικά στυλ. Τα υπόλοιπα είναι Tailwind classes μέσα στο NewsSection.tsx. */
+
+/* Οι κάρτες νέων κυλάνε αργά οριζόντια (σταματούν στο hover — βλ. group-hover στο TSX).
+   Το @keyframes marquee ορίζεται στο styles/global.css γιατί το μοιράζεται και το SponsorsSection. */
+.news-marquee {
+  animation: marquee 90s linear infinite;
+}

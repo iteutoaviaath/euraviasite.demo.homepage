@@ -1,0 +1,14 @@
+/* AboutSection — ειδικά στυλ. Τα υπόλοιπα είναι Tailwind classes μέσα στο AboutSection.tsx. */
+
+/* Οι δύο "τροχιές" που γυρίζουν γύρω από τη φωτογραφία της ομάδας */
+@keyframes about-orbit {
+  to { transform: rotate(360deg); }
+}
+
+.about-orbit {
+  animation: about-orbit 60s linear infinite;
+}
+
+.about-orbit-slow {
+  animation: about-orbit 120s linear infinite reverse;
+}

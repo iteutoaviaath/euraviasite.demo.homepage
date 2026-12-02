@@ -1,0 +1,380 @@
+/* =========================================================
+   1. INITIAL TOP HEADER (Πιο ψηλό / χοντρό — εξαφανίζεται στο scroll)
+   ========================================================= */
+.ea-top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: rgba(8, 12, 28, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 40, 85, 0.08);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.ea-top-header.is-hidden {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.ea-top-header-inner {
+  max-width: 1320px;
+  min-height: 94px;
+  margin: 0 auto;
+  padding: 1.3rem 2.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.ea-top-brand {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.ea-top-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ea-top-brand-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.ea-top-brand-sub {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color:#ffffff;
+  max-width: 215px;
+}
+
+.ea-top-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.ea-top-link {
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.ea-top-link:hover {
+  color: #ff6b00;
+}
+
+.ea-top-lang-btn {
+  border: 1px solid rgba(0, 40, 85, 0.25);
+  background: transparent;
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 0.38rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ea-top-lang-btn:hover {
+  background: #002855;
+  color: #ffffff;
+}
+
+.ea-top-mobile-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* =========================================================
+   2. CRYSTAL LIQUID GLASS DYNAMIC ISLAND (ΟΡΙΖΟΝΤΙΟ)
+   ========================================================= */
+.ea-island-wrap {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translate(-50%, -24px) scale(0.96);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  width: auto;
+  max-width: 96vw;
+}
+
+.ea-island-wrap.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  pointer-events: auto;
+}
+
+.ea-island-glass {
+  display: block;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(199, 228, 250, 0.06) 100%
+  ) !important;
+  backdrop-filter: blur(12px) saturate(185%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(185%) brightness(1.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  box-shadow:
+    0 10px 30px rgba(0, 15, 38, 0.18),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(164, 216, 250, 0.28);
+}
+
+.ea-island-nav {
+  height: 68px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 1.25rem;
+  color: #ffffff;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 20, 48, 0.45);
+}
+
+.ea-island-brand {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+  padding-left: 0.25rem;
+}
+
+.ea-island-ios-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ea-ios-island-btn {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.86);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  transition:
+    color 0.2s ease,
+    background-color 0.22s ease,
+    transform 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ea-ios-island-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ea-ios-island-btn:active {
+  transform: scale(0.95);
+}
+
+.ea-ios-island-btn.is-active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.ea-ios-island-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.ea-ios-island-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.ea-island-actions {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.ea-island-lang-btn,
+.ea-island-menu-btn {
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ea-island-lang-btn:hover,
+.ea-island-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.ea-island-menu-btn {
+  display: none;
+  padding: 0.45rem;
+}
+
+/* =========================================================
+  3. MOBILE / COMPACT DRAWER (LIQUID GLASS)
+   ========================================================= */
+.ea-mobile-drawer-wrap {
+  position: fixed;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 380px);
+  z-index: 60;
+}
+
+.ea-mobile-drawer-glass {
+  width: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  /* Ελαφρύ σκούρο tint ώστε τα λευκά γράμματα να διαβάζονται και πάνω στο γαλάζιο section */
+  background: rgba(6, 24, 54, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 18px 42px rgba(0, 15, 38, 0.28);
+}
+
+.ea-mobile-drawer {
+  width: 100%;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+
+.ea-mobile-drawer-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  text-shadow: 0 1px 6px rgba(0, 15, 40, 0.35);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.ea-mobile-drawer-link:hover,
+.ea-mobile-drawer-link.is-active {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* =========================================================
+4. RESPONSIVE / MOBILE BREAKPOINT
+   ========================================================= */
+@media (max-width: 960px) {
+  /* Top Header */
+  .ea-top-header-inner {
+    min-height: 74px;
+    padding: 0.9rem 1.25rem;
+    gap: 1rem;
+  }
+
+  .ea-top-nav {
+    display: none;
+  }
+
+  .ea-top-mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem;
+  }
+
+  /* Dynamic Island */
+  .ea-island-wrap {
+    width: min(92vw, 420px);
+    top: 12px;
+  }
+
+  .ea-island-nav {
+    height: 58px;
+    padding: 0.4rem 0.95rem;
+    gap: 0.75rem;
+  }
+
+  .ea-island-ios-group {
+    display: none;
+  }
+
+  .ea-island-menu-btn {
+    display: inline-flex;
+  }
+
+  /* Mobile Drawer */
+  .ea-mobile-drawer-wrap {
+    top: 82px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ea-top-brand-sub {
+    display: none;
+  }
+
+  .ea-top-brand-title {
+    font-size: 1.05rem;
+  }
+}

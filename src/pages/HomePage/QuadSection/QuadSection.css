@@ -1,0 +1,11 @@
+/* QuadSection — ειδικά στυλ. Τα υπόλοιπα είναι Tailwind classes μέσα στο QuadSection.tsx. */
+
+/* Η γραμμή "σάρωσης" που ανεβοκατεβαίνει πάνω στη φωτογραφία του drone */
+@keyframes quad-scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.quad-scan-line {
+  animation: quad-scan 3s linear infinite alternate;
+}

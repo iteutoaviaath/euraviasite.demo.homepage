@@ -1,7 +1,0 @@
-/* SponsorsSection — ειδικά στυλ. Τα υπόλοιπα είναι Tailwind classes μέσα στο SponsorsSection.tsx. */
-
-/* Τα logo των χορηγών κυλάνε οριζόντια.
-   Το @keyframes marquee ορίζεται στο styles/global.css γιατί το μοιράζεται και το NewsSection. */
-.sponsors-marquee {
-  animation: marquee 40s linear infinite;
-}

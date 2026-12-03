@@ -9,8 +9,9 @@ import { HermesSection } from "./HermesSection/HermesSection";
 import { HeroSection } from "./HeroSection/HeroSection";
 import { NewsSection } from "./NewsSection/NewsSection";
 import { QuadSection } from "./QuadSection/QuadSection";
-import { SponsorsSection } from "./SponsorsSection/SponsorsSection";
+import { SponsorsMarquee } from "./SponsorsSection/SponsorsMarquee";
 import { StatsSection } from "./StatsSection/StatsSection";
+import { HeroCanvas } from "./HeroCanvas/HeroCanvas";
 
 /** Η αρχική σελίδα. Εδώ ορίζεται μόνο η ΣΕΙΡΑ των sections — κάθε section ζει στον φάκελό του. */
 export function HomePage() {
@@ -20,6 +21,7 @@ export function HomePage() {
     <div className="relative overflow-x-hidden">
       <Starfield />
       <Navbar />
+      <HeroCanvas />
       <HeroSection />
       <StatsSection />
       <AboutSection />
@@ -27,7 +29,7 @@ export function HomePage() {
       <HermesSection />
       <NewsSection />
       <FutureSection />
-      <SponsorsSection />
+      <SponsorsMarquee />
       <Footer />
     </div>
   );

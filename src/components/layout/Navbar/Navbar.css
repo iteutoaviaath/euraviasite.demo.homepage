@@ -321,6 +321,13 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
+/* Όσο φαίνεται το top header: ίδιο μπλε με το header + θόλωμα (χωρίς liquid glass) */
+.ea-mobile-drawer-glass--header {
+  background: rgba(8, 12, 28, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 /* =========================================================
 4. RESPONSIVE / MOBILE BREAKPOINT
    ========================================================= */

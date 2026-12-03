@@ -16,17 +16,9 @@ export function HeroSection() {
 
   return (
     <section
-      id={heroData.id}
       className="relative flex flex-col justify-center px-5 pb-10 pt-24 md:min-h-screen md:pb-16 md:pt-32"
     >
       <div className="mx-auto w-full max-w-6xl">
-        <p className="label-mono mb-4 flex md:mb-6 items-center gap-3 text-accent">
-          <span className="relative inline-flex h-2 w-2">
-            <span className="hero-pulse-ring absolute inset-0 rounded-full bg-accent" />
-            <span className="relative h-2 w-2 rounded-full bg-accent" />
-          </span>
-          {heroData.kicker}
-        </p>
 
         <h1 className="max-w-4xl text-[2.4rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl">
           <Highlight text={heroData.title} className="text-gradient" />

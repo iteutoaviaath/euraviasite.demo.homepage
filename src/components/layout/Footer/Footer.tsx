@@ -1,47 +1,134 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 
-import { brand, contact, footerText, SECTION_IDS, socials } from "@/data/siteData";
+import { EuroaviaLogo } from "@/components/common/EuroaviaLogo/EuroaviaLogo";
+import { footerData, SECTION_IDS, type FooterLink, type Lang } from "@/data/siteData";
 
-/** Footer με στοιχεία επικοινωνίας και social. Είναι και ο στόχος του "Επικοινωνία". */
-export function Footer() {
+// Στυλ: Footer.css (φορτώνεται από styles/global.css)
+
+type FooterProps = {
+  lang?: Lang;
+};
+
+function FooterLinkItem({ link, lang }: { link: FooterLink; lang: Lang }) {
   return (
-    <footer id={SECTION_IDS.contact} className="border-t border-border bg-void/80 px-5 py-16 backdrop-blur">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
-        <div>
-          <img src={brand.logo} alt={brand.logoAlt} className="h-20 w-20 mix-blend-screen" />
-          <p className="mt-4 font-display text-2xl font-extrabold">
-            {footerText.sloganLine1}
-            <br />
-            <span className="text-gradient">{footerText.sloganLine2}</span>
-          </p>
-        </div>
+    <li>
+      {link.external ? (
+        <a href={link.href} target="_blank" rel="noreferrer">
+          {link.label[lang]}
+        </a>
+      ) : (
+        <a href={link.href}>{link.label[lang]}</a>
+      )}
+    </li>
+  );
+}
 
-        <div className="space-y-3 text-muted-foreground">
-          <p className="label-mono text-accent">{footerText.officeLabel}</p>
-          <p className="flex gap-2">
-            <MapPin className="h-5 w-5 text-primary" /> {contact.address}
-          </p>
-          <p className="flex gap-2">
-            <Phone className="h-5 w-5 text-primary" /> {contact.phone}
-          </p>
-          <a href={`mailto:${contact.email}`} className="flex gap-2 hover:text-foreground">
-            <Mail className="h-5 w-5 text-primary" /> {contact.email}
-          </a>
-        </div>
+export function Footer({ lang = "en" }: FooterProps) {
+  const currentYear = new Date().getFullYear();
+  const { navigation, organization, contact, community, socials, legal } = footerData;
 
-        <div className="space-y-3 text-muted-foreground">
-          <p className="label-mono text-accent">{footerText.socialLabel}</p>
-          {socials.map(({ label, href, icon: Icon }) => (
-            <a key={href} href={href} target="_blank" rel="noreferrer" className="flex gap-2 hover:text-foreground">
-              <Icon className="h-5 w-5 text-primary" /> {label}
+  return (
+    <footer
+      id={SECTION_IDS.contact}
+      data-theme="light"
+      className="ea-footer text-white"
+    >
+      <div className="ea-footer-inner">
+        {/* ΟΡΙΖΟΝΤΙΑ ΣΕΙΡΑ ΣΤΗΛΩΝ: Brand | Col 1 | Col 2 | Col 3 (Stacked) | Socials */}
+        <div className="ea-footer-row">
+          {/* 1. LEFT BRAND BLOCK */}
+          <div className="ea-footer-brand">
+            <a href={`#${SECTION_IDS.top}`} aria-label={footerData.logoLabel} className="ea-footer-logo-link">
+              <EuroaviaLogo width="135px" height="80px" fill="#FFFFFF" />
             </a>
-          ))}
+            <span className="ea-footer-brand-title">{footerData.brandTitle}</span>
+            <p className="ea-footer-brand-sub">{footerData.brandSubtitle}</p>
+          </div>
+
+          {/* 2. COLUMN 1: NAVIGATION */}
+          <div className="ea-footer-col">
+            <h4 className="ea-footer-heading">{navigation.title[lang]}</h4>
+            <ul className="ea-footer-list">
+              {navigation.links.map((link) => (
+                <FooterLinkItem key={link.href} link={link} lang={lang} />
+              ))}
+            </ul>
+          </div>
+
+          {/* 3. COLUMN 2: ORGANIZATION */}
+          <div className="ea-footer-col">
+            <h4 className="ea-footer-heading">{organization.title[lang]}</h4>
+            <ul className="ea-footer-list">
+              {organization.links.map((link) => (
+                <FooterLinkItem key={link.href} link={link} lang={lang} />
+              ))}
+            </ul>
+          </div>
+
+          {/* 4. COLUMN 3: LOCATION & CONTACT (πάνω) + QUICK LINKS (κάτω, όπως OUR NETWORK + NEWS) */}
+          <div className="ea-footer-col ea-footer-col-stack">
+            <div>
+              <h4 className="ea-footer-heading">{contact.title[lang]}</h4>
+              <ul className="ea-footer-list">
+                <li>
+                  <MapPin className="w-4 h-4 shrink-0 text-white" />
+                  <span>{contact.location}</span>
+                </li>
+                <li>
+                  <Mail className="w-4 h-4 shrink-0 text-white" />
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="ea-footer-substack">
+              <h4 className="ea-footer-heading">{community.title[lang]}</h4>
+              <ul className="ea-footer-list">
+                {community.links.map((link) => (
+                  <FooterLinkItem key={link.href} link={link} lang={lang} />
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* 5. RIGHT: VERTICAL SOCIAL ICONS */}
+          <div className="ea-footer-socials">
+            {socials.map(({ label, href, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="ea-social-circle"
+              >
+                <Icon className="w-4 h-4" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
-      <p className="label-mono mx-auto mt-12 max-w-6xl text-muted-foreground">
-        © {new Date().getFullYear()} {footerText.copyright}
-      </p>
+      {/* BOTTOM BAR */}
+      <div className="ea-footer-bottom-wrap">
+        <div className="ea-footer-bottom">
+          <span className="ea-footer-copy">
+            {footerData.copyrightName} © {currentYear} {footerData.copyrightText}
+          </span>
+
+          <div className="ea-footer-badge">
+            <span>{footerData.badge}</span>
+          </div>
+
+          <div className="ea-footer-legal">
+            {legal.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label[lang]}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
     </footer>
   );
 }

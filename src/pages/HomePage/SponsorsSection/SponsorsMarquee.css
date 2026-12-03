@@ -1,0 +1,193 @@
+.sponsors-section {
+  padding: 5rem 0;
+  background: rgb(8, 12, 28);
+  overflow: hidden;
+}
+
+.sponsors-header {
+  max-width: 1240px;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sponsors-header h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Προαιρετικό κουμπί "View All" αν θες να το προσθέσεις δεξιά */
+.sponsors-view-all {
+  padding: 0.55rem 1.35rem;
+  border-radius: 999px;
+  background: var(--color-white);
+  color: rgb(8, 12, 28);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.sponsors-view-all:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.marquee-block {
+  margin-bottom: 1.75rem;
+}
+
+.marquee-block:last-child {
+  margin-bottom: 0;
+}
+
+.marquee-tier-label {
+  display: block;
+  max-width: 1240px;
+  margin: 0 auto 1.25rem;
+  padding: 0 1.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-silver);
+}
+
+.marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  /* Αφαιρεί τα μαύρα backgrounds από τα inverted .jpg logos πάνω στο navy */
+  mix-blend-mode: screen;
+  /* Απαλό fade στα αριστερά και δεξιά άκρα */
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 4.5rem;
+  /* Ίσο με το gap ώστε το loop στο -50% να μην κάνει ανεπαίσθητο πήδημα */
+  padding: 0.75rem 4.5rem 0.75rem 0;
+  width: max-content;
+}
+
+.marquee-track--left {
+  animation: scroll-left 30s linear infinite;
+}
+
+.marquee-track--right {
+  animation: scroll-right 34s linear infinite;
+}
+
+/* Παύση κίνησης όταν ο χρήστης περνά το ποντίκι πάνω από χορηγό */
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Καθαρό container χωρίς πλαίσιο/κουτί */
+.sponsor-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  height: 64px;
+  padding: 0 0.5rem;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+/* Ενιαίο monochrome στυλ για .svg και διάφανα .png */
+.sponsor-logo {
+  max-height: 46px;
+  max-width: 175px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0) invert(1);
+  opacity: 0.72;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.sponsor-card:hover .sponsor-logo {
+  opacity: 1;
+  transform: scale(1.06);
+  /* λευκό → πορτοκαλί #ff6b00 */
+  filter: brightness(0) invert(1) brightness(0.3) sepia(0.6) saturate(31) hue-rotate(13.5deg) brightness(1.33);
+}
+
+/* Fallback κλάση αν κάποιος χορηγός έχει μόνο σκούρο logo σε λευκό .jpg */
+.sponsor-logo--jpg {
+  filter: grayscale(1) invert(1) contrast(1.4);
+  opacity: 0.8;
+}
+
+.sponsor-card:hover .sponsor-logo--jpg {
+  opacity: 1;
+  transform: scale(1.06);
+  /* λευκό → πορτοκαλί #ff6b00 (το μαύρο φόντο του jpg μένει μαύρο) */
+  filter: grayscale(1) invert(1) contrast(1.4) brightness(0.3) sepia(0.6) saturate(31) hue-rotate(13.5deg) brightness(1.33);
+}
+
+/* Fallback αν για κάποιον χορηγό δεν έχεις ακόμα αρχείο εικόνας */
+.sponsor-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.sponsor-card:hover .sponsor-name {
+  opacity: 1;
+  color: var(--color-ice-mid);
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .sponsors-section {
+    padding: 3.5rem 0;
+  }
+
+  .marquee-track {
+    gap: 2.75rem;
+    padding-right: 2.75rem;
+  }
+
+  .sponsor-card {
+    min-width: 110px;
+    height: 52px;
+  }
+
+  .sponsor-logo {
+    max-height: 36px;
+    max-width: 135px;
+  }
+}

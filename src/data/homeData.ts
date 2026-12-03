@@ -24,16 +24,19 @@ import nfcImg from "@/assets/img/nfc_hamburg.jpg";
 import workshopImg from "@/assets/img/workshop.jpg";
 import rocketsImg from "@/assets/img/events_rockets.jpg";
 import conferenceImg from "@/assets/img/conference.jpg";
-import s1 from "@/assets/img/sponsor_1.png";
-import s2 from "@/assets/img/sponsor_2.jpg";
-import s3 from "@/assets/img/sponsor_3.jpg";
-import s4 from "@/assets/img/sponsor_4.jpg";
-import s5 from "@/assets/img/sponsor_5.jpg";
-import s6 from "@/assets/img/sponsor_6.jpg";
-import s7 from "@/assets/img/sponsor_7.jpg";
-import s11 from "@/assets/img/sponsor_11.jpg";
+import Aegean_Airlines2020 from "@/assets/img/Aegean_Airlines2020.png";
+import athens_airport from "@/assets/img/athens_airport.jpg";
+import avek from "@/assets/img/avekpng.png";
+import succit from "@/assets/img/succit.png";
+import stopPng from "@/assets/img/stop.png";
+import axion_energy from "@/assets/img/axion_energy.jpg";
+import cnc_training from "@/assets/img/cnc_training.png";
+import airbus from "@/assets/img/AIRBUS.png";
+import heroVideo from "@/assets/img/team-hero.mp4";
+import heroVideoWebM from "@/assets/img/team-hero.webm";
+import heroPoster from "@/assets/img/hero-poster.jpg";
 
-import { SECTION_IDS, contact } from "./siteData";
+import { SECTION_IDS } from "./siteData";
 
 /** Κείμενο με ένα τονισμένο κομμάτι: before + highlight + after. */
 export type HighlightedText = { before?: string; highlight: string; after?: string };
@@ -48,6 +51,17 @@ export const homeMeta = {
     "Η φοιτητική ομάδα αεροδιαστημικής του ΕΜΠ. Κατασκευάζουμε το HERMES VII και ένα αυτόνομο quadcopter για διεθνείς διαγωνισμούς.",
   ogTitle: "EUROAVIA Athens — UAV & αυτόνομα drones",
   ogDescription: "HERMES VII, The Quad Project και 20 χρόνια διεθνών διαγωνισμών αεροναυπηγικής.",
+};
+
+/* ---------- Hero Canvas (βίντεο) ---------- */
+export const heroCanvasData = {
+  id: SECTION_IDS.top,
+  videoMp4: heroVideo,
+  videoWebM: heroVideoWebM,
+  poster: heroPoster,
+  posterAlt: "EUROAVIA Athens Team",
+  kicker: "EUROAVIA ATHENS",
+  title: "Designing the Future of Flight",
 };
 
 /* ---------- Hero ---------- */
@@ -231,20 +245,95 @@ export const futureData = {
 };
 
 /* ---------- Sponsors ---------- */
-export const sponsorsData = {
-  id: SECTION_IDS.sponsors,
-  kicker: "Supported by",
-  title: "Πετάμε χάρη στους χορηγούς μας",
-  subtitle: "Κάθε χρόνο, οι στόχοι μας επιτυγχάνονται μόνο με τη στήριξη των υποστηρικτών μας.",
-  /** Βάλε το όνομα κάθε χορηγού στο alt — βοηθά προσβασιμότητα και SEO. */
-  logos: [s2, s3, s1, s6, s4, s5, s7, s11].map((src) => ({ src, alt: "Χορηγός" })),
-  tierLabel: "Tier",
-  tiers: [
-    { name: "Boarding", price: "< 500 €" },
-    { name: "Premium", price: "500 € +" },
-    { name: "Business", price: "1.500 € +" },
-    { name: "First Class", price: "3.000 € +" },
-    { name: "Stratosphere", price: "7.000 € +" },
-  ],
-  cta: { label: "Γίνε χορηγός", email: contact.email },
+export type Sponsor = {
+  id: string;
+  name: string;
+  /** Κρατιέται για τη μελλοντική σελίδα /sponsors. */
+  tier: string;
+  url: string;
+  description?: string;
+  /** Αν λείπει, εμφανίζεται το όνομα του χορηγού σαν κείμενο. */
+  logo?: string;
+  /** true → εφαρμόζεται το φίλτρο .sponsor-logo--jpg */
+  isJpg?: boolean;
 };
+
+export const sponsorsMarqueeText = {
+  id: SECTION_IDS.sponsors,
+  pill: "SPONSORS",
+  title: "Supported By",
+};
+
+/// Ενιαία λίστα χορηγών (κρατάμε το πεδίο tier για τη μελλοντική σελίδα /sponsors)
+export const SPONSORS: Sponsor[] = [
+  {
+    id: "sponsor-1",
+    name: "Aegean Airlines",
+    tier: "STRATOSPHERE",
+    url: "#",
+    description: "Aegean Airlines",
+    logo: Aegean_Airlines2020,
+  },
+  {
+    id: "sponsor-2",
+    name: "athens airport",
+    tier: "1ST CLASS",
+    url: "#",
+    description: "athens airport",
+    logo: athens_airport,
+    isJpg: true,
+  },
+  {
+    id: "sponsor-3",
+    name: "Succit",
+    tier: "BUSINESS",
+    url: "#",
+    description: "Succit",
+    logo: succit,
+    isJpg: true,
+  },
+  {
+    id: "sponsor-4",
+    name: "Avek",
+    tier: "STRATOSPHERE",
+    url: "#",
+    description: "Avek",
+    logo: avek,
+    isJpg: true,
+  },
+  {
+    id: "sponsor-5",
+    name: "axion energy",
+    tier: "1ST CLASS",
+    url: "#",
+    description: "axion energy",
+    logo: axion_energy,
+    isJpg: true,
+  },
+  {
+    id: "partner-6",
+    name: "Stop",
+    tier: "PREMIUM",
+    url: "#",
+    description: "Stop",
+    logo: stopPng,
+    isJpg: true,
+  },
+  {
+    id: "partner-7",
+    name: "cnc_training",
+    tier: "BOARDING",
+    url: "#",
+    description: "cnc_training",
+    logo: cnc_training,
+    isJpg: true,
+  },
+  {
+    id: "partner-8",
+    name: "Airbus",
+    tier: "PREMIUM",
+    url: "#",
+    description: "AIRBUS",
+    logo: airbus,
+  },
+];

@@ -12,6 +12,7 @@ import {
   Newspaper,
   Rocket,
   Users,
+  Youtube,
   type LucideIcon,
 } from "lucide-react";
 import logo from "@/assets/img/logo_white.jpg";
@@ -73,6 +74,76 @@ export const navbarText = {
   toggleMenu: "Toggle menu",
   toggleNavigationMenu: "Toggle navigation menu",
   switchLanguage: "Switch language",
+};
+
+/* ---------- Footer ---------- */
+
+export type FooterLink = {
+  label: Record<Lang, string>;
+  href: string;
+  /** true → ανοίγει σε νέα καρτέλα (εξωτερικό site). */
+  external?: boolean;
+};
+
+export const footerData = {
+  brandTitle: "EUROAVIA ATHENS",
+  brandSubtitle: "THE EUROPEAN ASSOCIATION OF AEROSPACE STUDENTS",
+  logoLabel: "EUROAVIA Athens",
+
+  navigation: {
+    title: { en: "NAVIGATION", gr: "ΠΛΟΗΓΗΣΗ" },
+    links: [
+      { label: { en: "Home", gr: "Αρχική" }, href: `#${SECTION_IDS.top}` },
+      { label: { en: "News", gr: "Νέα" }, href: `#${SECTION_IDS.news}` },
+      { label: { en: "About Us", gr: "Σχετικά" }, href: `#${SECTION_IDS.about}` },
+      { label: { en: "Projects", gr: "Έργα" }, href: `#${SECTION_IDS.projects}` },
+      { label: { en: "The Ground Crew", gr: "Ομάδα" }, href: `#${SECTION_IDS.crew}` },
+      { label: { en: "Sponsors", gr: "Χορηγοί" }, href: `#${SECTION_IDS.sponsors}` },
+    ] satisfies FooterLink[],
+  },
+
+  organization: {
+    title: { en: "ORGANIZATION", gr: "ΟΡΓΑΝΙΣΜΟΣ" },
+    links: [
+      { label: { en: "By-Laws", gr: "Καταστατικό" }, href: "#bylaws" },
+      { label: { en: "Become a Member", gr: "Γίνε Μέλος" }, href: "#join" },
+      {
+        label: { en: "EUROAVIA International", gr: "EUROAVIA International" },
+        href: "https://euroavia.eu",
+        external: true,
+      },
+      { label: { en: "Achievements", gr: "Διακρίσεις" }, href: "#achievements" },
+    ] satisfies FooterLink[],
+  },
+
+  contact: {
+    title: { en: "LOCATION & CONTACT", gr: "ΤΟΠΟΘΕΣΙΑ & ΕΠΙΚΟΙΝΩΝΙΑ" },
+    location: "Athens, Greece",
+    email: "info@euroavia-athens.gr",
+  },
+
+  community: {
+    title: { en: "COMMUNITY", gr: "ΚΟΙΝΟΤΗΤΑ" },
+    links: [
+      { label: { en: "Merch Store", gr: "Κατάστημα" }, href: "#shop" },
+      { label: { en: "Contact Us", gr: "Επικοινωνία" }, href: `#${SECTION_IDS.contact}` },
+    ] satisfies FooterLink[],
+  },
+
+  socials: [
+    { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin },
+    { label: "Instagram", href: "https://instagram.com", icon: Instagram },
+    { label: "YouTube", href: "https://youtube.com", icon: Youtube },
+  ] satisfies { label: string; href: string; icon: LucideIcon }[],
+
+  copyrightName: "EUROAVIA ATHENS",
+  copyrightText: "All Rights Reserved",
+  badge: "euroavia-athens.gr",
+
+  legal: [
+    { label: { en: "By-Laws", gr: "Καταστατικό" }, href: "#bylaws" },
+    { label: { en: "Privacy Policy", gr: "Πολιτική Απορρήτου" }, href: "#privacy" },
+  ] satisfies FooterLink[],
 };
 
 export const contact = {

@@ -14,12 +14,13 @@
 @import "./variables.css";
 
 /* ---------- 2. CSS ανά component ---------- */
+@import "../components/layout/Footer/Footer.css";
 @import "../components/layout/Navbar/Navbar.css";
 @import "../pages/HomePage/HeroSection/HeroSection.css";
 @import "../pages/HomePage/AboutSection/AboutSection.css";
 @import "../pages/HomePage/QuadSection/QuadSection.css";
 @import "../pages/HomePage/NewsSection/NewsSection.css";
-@import "../pages/HomePage/SponsorsSection/SponsorsSection.css";
+@import "../pages/HomePage/SponsorsSection/SponsorsMarquee.css";
 
 /* Το Tailwind σαρώνει όλο το src/ για classes */
 @source "..";

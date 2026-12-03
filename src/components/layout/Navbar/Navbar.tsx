@@ -74,6 +74,25 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
     closeMenu();
   };
 
+  const mobileNav = (
+    <nav className="ea-mobile-drawer" aria-label={navbarText.mobileNavLabel}>
+      {NAV_ITEMS.map((item) => {
+        const isActive = activeId === item.id;
+        return (
+          <a
+            key={item.id}
+            href={item.href}
+            aria-current={isActive ? "page" : undefined}
+            className={`ea-mobile-drawer-link ${isActive ? "is-active" : ""}`}
+            onClick={() => handleSelectItem(item.id)}
+          >
+            {item.label[lang] ?? item.label.en}
+          </a>
+        );
+      })}
+    </nav>
+  );
+
   return (
     <>
       {/* 1. ΑΡΧΙΚΟ TOP HEADER */}
@@ -184,27 +203,16 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
         </Glass>
       </div>
 
-      {/* MOBILE / COMPACT DROPDOWN */}
+      {/* MOBILE / COMPACT DROPDOWN
+          - όσο φαίνεται το top header: ίδιο μπλε με το header + θόλωμα
+          - όταν φαίνεται το island: liquid glass */}
       {menuOpen && (
         <div className="ea-mobile-drawer-wrap">
-          <Glass className="ea-mobile-drawer-glass">
-            <nav className="ea-mobile-drawer" aria-label={navbarText.mobileNavLabel}>
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeId === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`ea-mobile-drawer-link ${isActive ? "is-active" : ""}`}
-                    onClick={() => handleSelectItem(item.id)}
-                  >
-                    {item.label[lang] ?? item.label.en}
-                  </a>
-                );
-              })}
-            </nav>
-          </Glass>
+          {isIsland ? (
+            <Glass className="ea-mobile-drawer-glass">{mobileNav}</Glass>
+          ) : (
+            <div className="ea-mobile-drawer-glass ea-mobile-drawer-glass--header">{mobileNav}</div>
+          )}
         </div>
       )}
     </>

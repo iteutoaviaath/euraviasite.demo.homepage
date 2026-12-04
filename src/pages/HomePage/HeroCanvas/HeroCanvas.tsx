@@ -2,66 +2,79 @@ import { useEffect, useRef, useState } from "react";
 
 import { heroCanvasData } from "@/data/homeData";
 
+/** Κάθε πόσα ms ελέγχουμε αν το βίντεο έχει κολλήσει. */
+const WATCHDOG_INTERVAL = 2000;
+
 export function HeroCanvas() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [useStaticFallback, setUseStaticFallback] = useState(false);
 
-  // Οι πηγές του βίντεο (~3 MB) μπαίνουν μόνο αφού φορτώσει η σελίδα, ώστε να μην
-  // ανταγωνίζονται CSS, JS, fonts και το poster. Μέχρι τότε φαίνεται το ίδιο poster.
-  const [videoSourcesReady, setVideoSourcesReady] = useState(false);
-
   useEffect(() => {
     // 1. Σεβόμαστε το OS setting "Reduce Motion"
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // 2. ...και το "Data Saver" του browser (κινητά δεδομένα)
-    const saveData =
-      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
-      true;
 
-    if (prefersReducedMotion || saveData) {
+    if (prefersReducedMotion) {
       setUseStaticFallback(true);
       return;
     }
 
-    const start = () => setVideoSourcesReady(true);
-    if (document.readyState === "complete") {
-      start();
-      return;
-    }
-    window.addEventListener("load", start, { once: true });
-    return () => window.removeEventListener("load", start);
-  }, []);
-
-  useEffect(() => {
-    if (!videoSourcesReady) return;
     const video = videoRef.current;
     if (!video) return;
 
-    // 3. Fix για το React/Safari muted quirk
+    // 2. Fix για το React/Safari muted quirk
     video.defaultMuted = true;
     video.muted = true;
 
-    // 4. Οι <source> προστέθηκαν μετά το mount, οπότε ο browser πρέπει να τις ξαναδιαβάσει.
-    video.load();
-
-    // 5. Προσπάθεια αναπαραγωγής — αν κοπεί (π.χ. iOS Low Power Mode),
+    // 3. Αναπαραγωγή — αν κοπεί (π.χ. iOS Low Power Mode),
     // γυρνάμε καθαρά στη στατική εικόνα χωρίς να φαίνεται play icon
-    video.play().catch(() => {
-      setUseStaticFallback(true);
-    });
-  }, [videoSourcesReady]);
+    const play = () => {
+      video.play().catch(() => {
+        setUseStaticFallback(true);
+      });
+    };
+
+    // 4. Loop με κώδικα αντί για το `loop` του browser:
+    // ο Safari μετά από μερικά loops μπορεί να παγώσει την εικόνα.
+    const restart = () => {
+      video.currentTime = 0;
+      play();
+    };
+    video.addEventListener("ended", restart);
+
+    // 5. "Ξεκόλλημα": αν το βίντεο δεν έχει προχωρήσει από τον προηγούμενο έλεγχο,
+    // το ξαναξεκινάμε από εκεί που ήταν (ή από την αρχή αν είναι στο τέλος).
+    let lastTime = -1;
+    const watchdog = window.setInterval(() => {
+      if (!video.isConnected) return;
+      const stuck = video.paused || video.currentTime === lastTime;
+      if (stuck) {
+        const nearEnd = video.duration > 0 && video.currentTime >= video.duration - 0.25;
+        if (nearEnd) {
+          restart();
+        } else {
+          // μικρό "σπρώξιμο" στον χρόνο αναγκάζει τον browser να ξαναδιαβάσει το βίντεο
+          video.currentTime = video.currentTime + 0.001;
+          play();
+        }
+      }
+      lastTime = video.currentTime;
+    }, WATCHDOG_INTERVAL);
+
+    play();
+
+    return () => {
+      video.removeEventListener("ended", restart);
+      window.clearInterval(watchdog);
+    };
+  }, []);
 
   return (
-    <section
-      id={heroCanvasData.id}
-      className="relative h-screen w-full overflow-hidden bg-[#040b18]"
-    >
+    <section id={heroCanvasData.id} className="relative h-screen w-full overflow-hidden bg-[#040b18]">
       {/* Background Media: Video ή καθαρό Fallback Image */}
       {useStaticFallback ? (
         <img
           src={heroCanvasData.poster}
           alt={heroCanvasData.posterAlt}
-          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
@@ -70,22 +83,17 @@ export function HeroCanvas() {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           poster={heroCanvasData.poster}
           autoPlay
-          loop
           muted
           playsInline
-          preload="none"
+          preload="auto"
           disablePictureInPicture
           disableRemotePlayback
           onError={() => setUseStaticFallback(true)}
         >
-          {videoSourcesReady && (
-            <>
-              {/* Προαιρετικά WebM πρώτο για Chrome/Firefox (μικρότερο μέγεθος) */}
-              <source src={heroCanvasData.videoWebM} type="video/webm" />
-              {/* Υποχρεωτικά MP4 (H.264) για Safari / iOS */}
-              <source src={heroCanvasData.videoMp4} type="video/mp4" />
-            </>
-          )}
+          {/* MP4 (H.264) πρώτο: hardware αποκωδικοποίηση και σταθερή αναπαραγωγή σε όλους τους browsers */}
+          <source src={heroCanvasData.videoMp4} type="video/mp4" />
+          {/* WebM ως εναλλακτικό */}
+          <source src={heroCanvasData.videoWebM} type="video/webm" />
         </video>
       )}
 

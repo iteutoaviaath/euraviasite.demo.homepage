@@ -1,20 +1,13 @@
 /* =========================================================
-   ΦΟΝΤΟ — βαθύ "EUROAVIA cobalt" μπλε, ώστε το footer να ξεχωρίζει
-   από το σχεδόν μαύρο navy (rgb(8,12,28)) του υπόλοιπου site.
-   Λευκό κείμενο ≈ 13:1 και πορτοκαλί hover #ff6b00 ≥ 4.6:1 σε όλο το gradient.
+   ΦΟΝΤΟ — ίδιο σκούρο navy με το header και το αστρικό φόντο (rgb(8, 12, 28))
    ========================================================= */
 .ea-footer {
-  --ea-footer-bg: #0b1f5c;
-  --ea-footer-bg-light: #102a6e;
-  --ea-footer-bg-deep: #08184a;
+  --ea-footer-bg: rgb(8, 12, 28);
 
   position: relative;
   margin-top: 0;
   padding-top: 4rem;
   background-color: var(--ea-footer-bg);
-  background-image:
-    radial-gradient(90% 120% at 100% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 55%),
-    linear-gradient(160deg, var(--ea-footer-bg-light) 0%, var(--ea-footer-bg) 55%, var(--ea-footer-bg-deep) 100%);
   isolation: isolate;
 }
 

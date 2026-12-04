@@ -11,7 +11,11 @@ export function AboutSection() {
     <section id={aboutData.id} className="px-5 py-16 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
         <div>
-          <SectionHead kicker={aboutData.kicker} title={aboutData.title} subtitle={aboutData.subtitle} />
+          <SectionHead
+            kicker={aboutData.kicker}
+            title={aboutData.title}
+            subtitle={aboutData.subtitle}
+          />
           <div className="space-y-4">
             {aboutData.pillars.map(({ icon: Icon, title, text }) => (
               <div key={title} className="reveal flex items-start gap-4">
@@ -29,6 +33,8 @@ export function AboutSection() {
           <div className="about-orbit absolute hidden md:block -inset-10 rounded-full border border-dashed border-accent/30" />
           <div className="about-orbit-slow absolute hidden md:block -inset-20 rounded-full border border-primary/20" />
           <img
+            loading="lazy"
+            decoding="async"
             src={aboutData.image}
             alt={aboutData.imageAlt}
             className="relative aspect-[4/3] w-full rounded-3xl border border-border object-cover"

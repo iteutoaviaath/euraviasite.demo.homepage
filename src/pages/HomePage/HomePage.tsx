@@ -23,12 +23,12 @@ export function HomePage() {
       <Navbar />
       <HeroCanvas />
       <HeroSection />
-      <StatsSection />
       <AboutSection />
       <QuadSection />
       <HermesSection />
-      <NewsSection />
       <FutureSection />
+      <StatsSection />
+      <NewsSection />
       <SponsorsMarquee />
       <Footer />
     </div>

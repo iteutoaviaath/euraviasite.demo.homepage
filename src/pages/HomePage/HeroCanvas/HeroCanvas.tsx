@@ -6,39 +6,62 @@ export function HeroCanvas() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [useStaticFallback, setUseStaticFallback] = useState(false);
 
+  // Οι πηγές του βίντεο (~3 MB) μπαίνουν μόνο αφού φορτώσει η σελίδα, ώστε να μην
+  // ανταγωνίζονται CSS, JS, fonts και το poster. Μέχρι τότε φαίνεται το ίδιο poster.
+  const [videoSourcesReady, setVideoSourcesReady] = useState(false);
+
   useEffect(() => {
     // 1. Σεβόμαστε το OS setting "Reduce Motion"
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // 2. ...και το "Data Saver" του browser (κινητά δεδομένα)
+    const saveData =
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
+      true;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || saveData) {
       setUseStaticFallback(true);
       return;
     }
 
+    const start = () => setVideoSourcesReady(true);
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
+
+  useEffect(() => {
+    if (!videoSourcesReady) return;
     const video = videoRef.current;
     if (!video) return;
 
-    // 2. Fix για το React/Safari muted quirk
+    // 3. Fix για το React/Safari muted quirk
     video.defaultMuted = true;
     video.muted = true;
 
-    // 3. Προσπάθεια αναπαραγωγής — αν κοπεί (π.χ. iOS Low Power Mode),
+    // 4. Οι <source> προστέθηκαν μετά το mount, οπότε ο browser πρέπει να τις ξαναδιαβάσει.
+    video.load();
+
+    // 5. Προσπάθεια αναπαραγωγής — αν κοπεί (π.χ. iOS Low Power Mode),
     // γυρνάμε καθαρά στη στατική εικόνα χωρίς να φαίνεται play icon
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        setUseStaticFallback(true);
-      });
-    }
-  }, []);
+    video.play().catch(() => {
+      setUseStaticFallback(true);
+    });
+  }, [videoSourcesReady]);
 
   return (
-    <section id={heroCanvasData.id} className="relative h-screen w-full overflow-hidden bg-[#040b18]">
+    <section
+      id={heroCanvasData.id}
+      className="relative h-screen w-full overflow-hidden bg-[#040b18]"
+    >
       {/* Background Media: Video ή καθαρό Fallback Image */}
       {useStaticFallback ? (
         <img
           src={heroCanvasData.poster}
           alt={heroCanvasData.posterAlt}
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
@@ -50,15 +73,19 @@ export function HeroCanvas() {
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           disablePictureInPicture
           disableRemotePlayback
           onError={() => setUseStaticFallback(true)}
         >
-          {/* Προαιρετικά WebM πρώτο για Chrome/Firefox (μικρότερο μέγεθος) */}
-          <source src={heroCanvasData.videoWebM} type="video/webm" />
-          {/* Υποχρεωτικά MP4 (H.264) για Safari / iOS */}
-          <source src={heroCanvasData.videoMp4} type="video/mp4" />
+          {videoSourcesReady && (
+            <>
+              {/* Προαιρετικά WebM πρώτο για Chrome/Firefox (μικρότερο μέγεθος) */}
+              <source src={heroCanvasData.videoWebM} type="video/webm" />
+              {/* Υποχρεωτικά MP4 (H.264) για Safari / iOS */}
+              <source src={heroCanvasData.videoMp4} type="video/mp4" />
+            </>
+          )}
         </video>
       )}
 

@@ -23,7 +23,7 @@ export function EuroaviaLogo({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      style={{ display: 'block', flexShrink: 0, ...style }}
+      style={{ display: "block", flexShrink: 0, ...style }}
       role="img"
       aria-label={ariaLabel}
       {...props}

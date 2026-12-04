@@ -22,14 +22,22 @@ export function NewsSection() {
               aria-hidden={i >= items.length}
               className="relative aspect-square w-64 shrink-0 overflow-hidden rounded-3xl border border-border md:w-80"
             >
-              <img src={item.img} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src={item.img}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-void via-void/50 to-transparent" />
               <span className="label-mono glass absolute left-4 top-4 rounded-full px-3 py-1 text-accent">
                 {item.tag}
               </span>
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <p className="label-mono text-primary">{item.date}</p>
-                <h3 className="mt-2 font-sans text-base font-bold leading-snug md:text-lg">{item.title}</h3>
+                <h3 className="mt-2 font-sans text-base font-bold leading-snug md:text-lg">
+                  {item.title}
+                </h3>
               </div>
             </article>
           ))}

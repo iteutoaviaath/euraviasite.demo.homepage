@@ -87,7 +87,8 @@
 }
 
 /* Παύση κίνησης όταν ο χρήστης περνά το ποντίκι πάνω από χορηγό */
-.marquee-viewport:hover .marquee-track {
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
   animation-play-state: paused;
 }
 
@@ -104,6 +105,17 @@
   text-decoration: none;
   color: var(--color-white);
   flex-shrink: 0;
+  border-radius: 10px;
+}
+
+/* Ορατό focus για χρήστες πληκτρολογίου (χωρίς αλλαγή στην εμφάνιση με ποντίκι) */
+a.sponsor-card:focus-visible {
+  outline: 2px solid #ff6b00;
+  outline-offset: 4px;
+}
+
+a.sponsor-card:focus-visible .sponsor-logo {
+  opacity: 1;
 }
 
 /* Ενιαίο monochrome στυλ για .svg και διάφανα .png */

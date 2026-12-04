@@ -18,6 +18,8 @@ export function HermesSection() {
         <div className="grid gap-6 md:grid-cols-2">
           <div className="reveal relative overflow-hidden rounded-3xl border border-border md:row-span-2">
             <img
+              loading="lazy"
+              decoding="async"
               src={hermesData.mainImage}
               alt={hermesData.mainImageAlt}
               className="h-full h-72 w-full object-cover md:h-full md:min-h-[460px]"
@@ -33,6 +35,8 @@ export function HermesSection() {
 
           <div className="reveal overflow-hidden rounded-3xl border border-border">
             <img
+              loading="lazy"
+              decoding="async"
               src={hermesData.secondaryImage}
               alt={hermesData.secondaryImageAlt}
               className="h-56 w-full object-cover transition-transform duration-1000 hover:scale-110"

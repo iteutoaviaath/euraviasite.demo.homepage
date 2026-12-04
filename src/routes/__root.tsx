@@ -19,6 +19,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: siteMeta.title },
       { name: "description", content: siteMeta.description },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: siteMeta.title },
+      { property: "og:locale", content: "el_GR" },
+      { name: "theme-color", content: "#080c1c" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

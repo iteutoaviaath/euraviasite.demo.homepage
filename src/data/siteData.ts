@@ -55,13 +55,48 @@ export type NavItem = {
 
 /** Τα links του Navbar, με τη σειρά που εμφανίζονται. Το id είναι το id της ενότητας στη σελίδα. */
 export const NAV_ITEMS: NavItem[] = [
-  { id: SECTION_IDS.top, label: { en: "HOME", gr: "ΑΡΧΙΚΗ" }, href: `#${SECTION_IDS.top}`, icon: Home },
-  { id: SECTION_IDS.news, label: { en: "NEWS", gr: "ΝΕΑ" }, href: `#${SECTION_IDS.news}`, icon: Newspaper },
-  { id: SECTION_IDS.about, label: { en: "ABOUT US", gr: "ΣΧΕΤΙΚΑ" }, href: `#${SECTION_IDS.about}`, icon: Info },
-  { id: SECTION_IDS.sponsors, label: { en: "SPONSORS", gr: "ΧΟΡΗΓΟΙ" }, href: `#${SECTION_IDS.sponsors}`, icon: Award },
-  { id: SECTION_IDS.projects, label: { en: "PROJECTS", gr: "ΕΡΓΑ" }, href: `#${SECTION_IDS.projects}`, icon: Rocket },
-  { id: SECTION_IDS.crew, label: { en: "CREW", gr: "ΟΜΑΔΑ" }, href: `#${SECTION_IDS.crew}`, icon: Users },
-  { id: SECTION_IDS.contact, label: { en: "CONTACT", gr: "ΕΠΙΚΟΙΝΩΝΙΑ" }, href: `#${SECTION_IDS.contact}`, icon: Mail },
+  {
+    id: SECTION_IDS.top,
+    label: { en: "HOME", gr: "ΑΡΧΙΚΗ" },
+    href: `#${SECTION_IDS.top}`,
+    icon: Home,
+  },
+  {
+    id: SECTION_IDS.news,
+    label: { en: "NEWS", gr: "ΝΕΑ" },
+    href: `#${SECTION_IDS.news}`,
+    icon: Newspaper,
+  },
+  {
+    id: SECTION_IDS.about,
+    label: { en: "ABOUT US", gr: "ΣΧΕΤΙΚΑ" },
+    href: `#${SECTION_IDS.about}`,
+    icon: Info,
+  },
+  {
+    id: SECTION_IDS.sponsors,
+    label: { en: "SPONSORS", gr: "ΧΟΡΗΓΟΙ" },
+    href: `#${SECTION_IDS.sponsors}`,
+    icon: Award,
+  },
+  {
+    id: SECTION_IDS.projects,
+    label: { en: "PROJECTS", gr: "ΕΡΓΑ" },
+    href: `#${SECTION_IDS.projects}`,
+    icon: Rocket,
+  },
+  {
+    id: SECTION_IDS.crew,
+    label: { en: "CREW", gr: "ΟΜΑΔΑ" },
+    href: `#${SECTION_IDS.crew}`,
+    icon: Users,
+  },
+  {
+    id: SECTION_IDS.contact,
+    label: { en: "CONTACT", gr: "ΕΠΙΚΟΙΝΩΝΙΑ" },
+    href: `#${SECTION_IDS.contact}`,
+    icon: Mail,
+  },
 ];
 
 export const navbarText = {
@@ -154,7 +189,11 @@ export const contact = {
 
 export const socials: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "@euroavia_athens", href: "https://instagram.com/euroavia_athens", icon: Instagram },
-  { label: "EUROAVIA Athens", href: "https://www.linkedin.com/company/euroavia-athens", icon: Linkedin },
+  {
+    label: "EUROAVIA Athens",
+    href: "https://www.linkedin.com/company/euroavia-athens",
+    icon: Linkedin,
+  },
 ];
 
 export const footerText = {

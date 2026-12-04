@@ -15,7 +15,10 @@ export function FutureSection() {
 
         <div className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4">
           {futureData.goals.map(({ icon: Icon, theme, title, text }) => (
-            <div key={title} className="glass relative flex items-center gap-4 overflow-hidden rounded-2xl p-4 md:p-6">
+            <div
+              key={title}
+              className="glass relative flex items-center gap-4 overflow-hidden rounded-2xl p-4 md:p-6"
+            >
               <span className={`absolute inset-y-0 left-0 w-1 ${themeClasses[theme].bar}`} />
               <Icon className={`h-6 w-6 shrink-0 ${themeClasses[theme].text}`} />
               <div className="min-w-0">

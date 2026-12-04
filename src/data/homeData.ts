@@ -92,7 +92,15 @@ export const heroData = {
       targetId: SECTION_IDS.quad,
       theme: "plasma",
     },
-  ] satisfies { name: string; tag: string; stat: string; img: string; desc: string; targetId: string; theme: Theme }[],
+  ] satisfies {
+    name: string;
+    tag: string;
+    stat: string;
+    img: string;
+    desc: string;
+    targetId: string;
+    theme: Theme;
+  }[],
 };
 
 /* ---------- Stats ---------- */
@@ -112,8 +120,16 @@ export const aboutData = {
     "Μη κερδοσκοπικός, εθελοντικός οργανισμός. Μέλος της EUROAVIA International με 40+ παραρτήματα σε όλη την Ευρώπη.",
   pillars: [
     { icon: Target, title: "Αποστολή", text: "Προώθηση της έρευνας στα αεροπορικά συστήματα." },
-    { icon: Telescope, title: "Όραμα", text: "Περισσότερες εφαρμογές που αξιοποιούν συστήματα UAV." },
-    { icon: Users, title: "Στόχος", text: "Διαμορφώνουμε την επόμενη γενιά μηχανικών αεροδιαστημικής." },
+    {
+      icon: Telescope,
+      title: "Όραμα",
+      text: "Περισσότερες εφαρμογές που αξιοποιούν συστήματα UAV.",
+    },
+    {
+      icon: Users,
+      title: "Στόχος",
+      text: "Διαμορφώνουμε την επόμενη γενιά μηχανικών αεροδιαστημικής.",
+    },
   ] satisfies { icon: LucideIcon; title: string; text: string }[],
   image: teamImg,
   imageAlt: "Η ομάδα στο Air Cargo Challenge",
@@ -139,7 +155,10 @@ export const quadData = {
   image: quadImg,
   imageAlt: "Το quadcopter σε πτήση",
   recLabel: "● REC · AUTONOMOUS",
-  tagline: { before: "No pilot. No remote. ", highlight: "No interference." } satisfies HighlightedText,
+  tagline: {
+    before: "No pilot. No remote. ",
+    highlight: "No interference.",
+  } satisfies HighlightedText,
   tasks: [
     {
       icon: ScanSearch,
@@ -158,9 +177,21 @@ export const quadData = {
     },
   ] satisfies { icon: LucideIcon; title: string; text: string }[],
   steps: [
-    { number: "01", title: "Perception", text: "Stereo κάμερες, 3D LiDAR και laser rangefinder σε ένα ζωντανό μοντέλο του κόσμου." },
-    { number: "02", title: "Navigation", text: "SLAM και path planning — ακόμη και χωρίς GPS, σε εσωτερικούς χώρους." },
-    { number: "03", title: "Control", text: "Ο flight controller κλείνει τον βρόχο εκατοντάδες φορές το δευτερόλεπτο." },
+    {
+      number: "01",
+      title: "Perception",
+      text: "Stereo κάμερες, 3D LiDAR και laser rangefinder σε ένα ζωντανό μοντέλο του κόσμου.",
+    },
+    {
+      number: "02",
+      title: "Navigation",
+      text: "SLAM και path planning — ακόμη και χωρίς GPS, σε εσωτερικούς χώρους.",
+    },
+    {
+      number: "03",
+      title: "Control",
+      text: "Ο flight controller κλείνει τον βρόχο εκατοντάδες φορές το δευτερόλεπτο.",
+    },
   ],
 };
 
@@ -215,12 +246,42 @@ export const newsData = {
   kicker: "Latest news",
   title: "Τα νέα μας",
   items: [
-    { img: nfcImg, date: "2025", tag: "Διαγωνισμοί", title: "3η θέση στο New Flying Competition με το HERMES VII" },
-    { img: quadImg, date: "2026", tag: "Projects", title: "Ξεκινά το The Quad Project: το πρώτο μας αυτόνομο drone" },
-    { img: teamImg, date: "2026", tag: "Διαγωνισμοί", title: "Στο Air Cargo Challenge της Στουτγάρδης με το HERMES VIII" },
-    { img: workshopImg, date: "2026", tag: "Δράσεις", title: "Νέα workshops σχεδίασης και κατασκευής UAV" },
-    { img: conferenceImg, date: "2026", tag: "Χορηγίες", title: "Ανοίγουν τα πακέτα χορηγίας για τη σεζόν 2026–27" },
-    { img: rocketsImg, date: "2027", tag: "Στόχοι", title: "Προς το BMFA Payload Challenge και το IMAV 2027" },
+    {
+      img: nfcImg,
+      date: "2025",
+      tag: "Διαγωνισμοί",
+      title: "3η θέση στο New Flying Competition με το HERMES VII",
+    },
+    {
+      img: quadImg,
+      date: "2026",
+      tag: "Projects",
+      title: "Ξεκινά το The Quad Project: το πρώτο μας αυτόνομο drone",
+    },
+    {
+      img: teamImg,
+      date: "2026",
+      tag: "Διαγωνισμοί",
+      title: "Στο Air Cargo Challenge της Στουτγάρδης με το HERMES VIII",
+    },
+    {
+      img: workshopImg,
+      date: "2026",
+      tag: "Δράσεις",
+      title: "Νέα workshops σχεδίασης και κατασκευής UAV",
+    },
+    {
+      img: conferenceImg,
+      date: "2026",
+      tag: "Χορηγίες",
+      title: "Ανοίγουν τα πακέτα χορηγίας για τη σεζόν 2026–27",
+    },
+    {
+      img: rocketsImg,
+      date: "2027",
+      tag: "Στόχοι",
+      title: "Προς το BMFA Payload Challenge και το IMAV 2027",
+    },
   ],
 };
 
@@ -250,6 +311,10 @@ export type Sponsor = {
   name: string;
   /** Κρατιέται για τη μελλοντική σελίδα /sponsors. */
   tier: string;
+  /**
+   * Επίσημη ιστοσελίδα του χορηγού (ανοίγει σε νέα καρτέλα).
+   * Άδειο string → το logo εμφανίζεται χωρίς σύνδεσμο μέχρι να δοθεί επαληθευμένο URL.
+   */
   url: string;
   description?: string;
   /** Αν λείπει, εμφανίζεται το όνομα του χορηγού σαν κείμενο. */
@@ -270,7 +335,7 @@ export const SPONSORS: Sponsor[] = [
     id: "sponsor-1",
     name: "Aegean Airlines",
     tier: "STRATOSPHERE",
-    url: "#",
+    url: "https://www.aegeanair.com/",
     description: "Aegean Airlines",
     logo: Aegean_Airlines2020,
   },
@@ -278,7 +343,7 @@ export const SPONSORS: Sponsor[] = [
     id: "sponsor-2",
     name: "athens airport",
     tier: "1ST CLASS",
-    url: "#",
+    url: "https://www.aia.gr/",
     description: "athens airport",
     logo: athens_airport,
     isJpg: true,
@@ -287,7 +352,7 @@ export const SPONSORS: Sponsor[] = [
     id: "sponsor-3",
     name: "Succit",
     tier: "BUSINESS",
-    url: "#",
+    url: "https://www.succit.gr/",
     description: "Succit",
     logo: succit,
     isJpg: true,
@@ -296,7 +361,7 @@ export const SPONSORS: Sponsor[] = [
     id: "sponsor-4",
     name: "Avek",
     tier: "STRATOSPHERE",
-    url: "#",
+    url: "https://avek.gr/",
     description: "Avek",
     logo: avek,
     isJpg: true,
@@ -305,7 +370,8 @@ export const SPONSORS: Sponsor[] = [
     id: "sponsor-5",
     name: "axion energy",
     tier: "1ST CLASS",
-    url: "#",
+    // TODO: λείπει επαληθευμένο επίσημο URL — συμπληρώστε το όταν δοθεί
+    url: "",
     description: "axion energy",
     logo: axion_energy,
     isJpg: true,
@@ -314,7 +380,7 @@ export const SPONSORS: Sponsor[] = [
     id: "partner-6",
     name: "Stop",
     tier: "PREMIUM",
-    url: "#",
+    url: "https://www.stop.gr/",
     description: "Stop",
     logo: stopPng,
     isJpg: true,
@@ -323,7 +389,7 @@ export const SPONSORS: Sponsor[] = [
     id: "partner-7",
     name: "cnc_training",
     tier: "BOARDING",
-    url: "#",
+    url: "https://www.cnctraining.gr/",
     description: "cnc_training",
     logo: cnc_training,
     isJpg: true,
@@ -332,7 +398,7 @@ export const SPONSORS: Sponsor[] = [
     id: "partner-8",
     name: "Airbus",
     tier: "PREMIUM",
-    url: "#",
+    url: "https://www.airbus.com/",
     description: "AIRBUS",
     logo: airbus,
   },

@@ -17,6 +17,8 @@ export function QuadSection() {
         <div className="grid gap-6 lg:grid-cols-5">
           <div className="reveal relative overflow-hidden rounded-3xl border border-border lg:col-span-2">
             <img
+              loading="lazy"
+              decoding="async"
               src={quadData.image}
               alt={quadData.imageAlt}
               className="h-full h-72 w-full object-cover md:h-full md:min-h-[420px]"
@@ -52,7 +54,10 @@ export function QuadSection() {
 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {quadData.steps.map((step) => (
-            <div key={step.number} className="reveal relative overflow-hidden rounded-2xl border border-border p-6">
+            <div
+              key={step.number}
+              className="reveal relative overflow-hidden rounded-2xl border border-border p-6"
+            >
               <span className="absolute -right-2 -top-6 font-display text-8xl font-extrabold text-foreground/5">
                 {step.number}
               </span>

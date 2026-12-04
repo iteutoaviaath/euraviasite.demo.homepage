@@ -29,8 +29,7 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
 
       const scrollPos = window.scrollY + 180;
       const isAtBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 20;
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20;
 
       // Ταξινόμηση των υπαρκτών sections με βάση την πραγματική τους θέση στη σελίδα
       const sections = NAV_ITEMS.map((item): SectionPosition | null => {
@@ -62,9 +61,23 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
       setActiveId(currentId);
     };
 
+    // Το scroll μπορεί να πυροδοτηθεί δεκάδες φορές ανά frame· οι μετρήσεις θέσης
+    // (getBoundingClientRect) γίνονται το πολύ μία φορά ανά frame.
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        handleScroll();
+      });
+    };
+
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
@@ -75,7 +88,7 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
   };
 
   const mobileNav = (
-    <nav className="ea-mobile-drawer" aria-label={navbarText.mobileNavLabel}>
+    <nav id="ea-mobile-drawer" className="ea-mobile-drawer" aria-label={navbarText.mobileNavLabel}>
       {NAV_ITEMS.map((item) => {
         const isActive = activeId === item.id;
         return (
@@ -98,7 +111,8 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
       {/* 1. ΑΡΧΙΚΟ TOP HEADER */}
       <header
         className={`ea-top-header ${isIsland ? "is-hidden" : ""}`}
-        aria-hidden={isIsland}
+        // inert: όσο είναι κρυμμένο, δεν παίρνει focus με Tab ούτε διαβάζεται από screen readers
+        inert={isIsland}
       >
         <div className="ea-top-header-inner">
           <a href={`#${SECTION_IDS.top}`} className="ea-top-brand">
@@ -133,6 +147,8 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
             className="ea-top-mobile-btn"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={navbarText.toggleMenu}
+            aria-expanded={menuOpen}
+            aria-controls="ea-mobile-drawer"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -140,10 +156,7 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
       </header>
 
       {/* 2. DYNAMIC ISLAND ΜΕ ΚΟΥΜΠΙΑ ΤΥΠΟΥ iOS APP */}
-      <div
-        className={`ea-island-wrap ${isIsland ? "is-visible" : ""}`}
-        aria-hidden={!isIsland}
-      >
+      <div className={`ea-island-wrap ${isIsland ? "is-visible" : ""}`} inert={!isIsland}>
         <Glass className="ea-island-glass">
           <nav className="ea-island-nav" aria-label={navbarText.islandNavLabel}>
             <a
@@ -167,13 +180,8 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
                     aria-current={isActive ? "page" : undefined}
                     className={`ea-ios-island-btn ${isActive ? "is-active" : ""}`}
                   >
-                    <Icon
-                      className="ea-ios-island-icon"
-                      strokeWidth={isActive ? 2.25 : 1.8}
-                    />
-                    <span className="ea-ios-island-label">
-                      {item.label[lang] ?? item.label.en}
-                    </span>
+                    <Icon className="ea-ios-island-icon" strokeWidth={isActive ? 2.25 : 1.8} />
+                    <span className="ea-ios-island-label">{item.label[lang] ?? item.label.en}</span>
                   </a>
                 );
               })}
@@ -181,11 +189,7 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
 
             <div className="ea-island-actions">
               {onToggleLang && (
-                <button
-                  type="button"
-                  onClick={onToggleLang}
-                  className="ea-island-lang-btn"
-                >
+                <button type="button" onClick={onToggleLang} className="ea-island-lang-btn">
                   {lang === "en" ? "GR" : "EN"}
                 </button>
               )}
@@ -195,6 +199,8 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
                 className="ea-island-menu-btn"
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label={navbarText.toggleNavigationMenu}
+                aria-expanded={menuOpen}
+                aria-controls="ea-mobile-drawer"
               >
                 {menuOpen ? <X size={20} /> : <Menu size={20} />}
               </button>

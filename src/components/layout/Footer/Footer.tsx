@@ -28,17 +28,17 @@ export function Footer({ lang = "en" }: FooterProps) {
   const { navigation, organization, contact, community, socials, legal } = footerData;
 
   return (
-    <footer
-      id={SECTION_IDS.contact}
-      data-theme="light"
-      className="ea-footer text-white"
-    >
+    <footer id={SECTION_IDS.contact} data-theme="light" className="ea-footer text-white">
       <div className="ea-footer-inner">
         {/* ΟΡΙΖΟΝΤΙΑ ΣΕΙΡΑ ΣΤΗΛΩΝ: Brand | Col 1 | Col 2 | Col 3 (Stacked) | Socials */}
         <div className="ea-footer-row">
           {/* 1. LEFT BRAND BLOCK */}
           <div className="ea-footer-brand">
-            <a href={`#${SECTION_IDS.top}`} aria-label={footerData.logoLabel} className="ea-footer-logo-link">
+            <a
+              href={`#${SECTION_IDS.top}`}
+              aria-label={footerData.logoLabel}
+              className="ea-footer-logo-link"
+            >
               <EuroaviaLogo width="135px" height="80px" fill="#FFFFFF" />
             </a>
             <span className="ea-footer-brand-title">{footerData.brandTitle}</span>

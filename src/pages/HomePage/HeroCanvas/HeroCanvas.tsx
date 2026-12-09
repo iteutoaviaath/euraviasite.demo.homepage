@@ -6,6 +6,7 @@ import { heroCanvasData } from "@/data/homeData";
 const WATCHDOG_INTERVAL = 2000;
 
 export function HeroCanvas() {
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [useStaticFallback, setUseStaticFallback] = useState(false);
 
@@ -18,19 +19,34 @@ export function HeroCanvas() {
       return;
     }
 
+    const section = sectionRef.current;
     const video = videoRef.current;
-    if (!video) return;
+    if (!section || !video) return;
 
     // 2. Fix για το React/Safari muted quirk
     video.defaultMuted = true;
     video.muted = true;
 
-    // 3. Αναπαραγωγή — αν κοπεί (π.χ. iOS Low Power Mode),
-    // γυρνάμε καθαρά στη στατική εικόνα χωρίς να φαίνεται play icon
+    // Φαίνεται τώρα το hero στην οθόνη; (και είναι ανοιχτή η καρτέλα;)
+    let isInView = true;
+    // Έχει παίξει έστω μία φορά; Αν όχι, μια αποτυχία σημαίνει ότι ο browser δεν το επιτρέπει.
+    let hasPlayedOnce = false;
+
+    const canPlay = () => isInView && document.visibilityState === "visible";
+
+    // 3. Αναπαραγωγή — αν η ΠΡΩΤΗ προσπάθεια κοπεί (π.χ. iOS Low Power Mode),
+    // γυρνάμε καθαρά στη στατική εικόνα χωρίς να φαίνεται play icon.
+    // Αν κοπεί αργότερα (π.χ. ο browser το πάγωσε εκτός οθόνης), απλώς ξαναδοκιμάζουμε.
     const play = () => {
-      video.play().catch(() => {
-        setUseStaticFallback(true);
-      });
+      if (!canPlay()) return;
+      video
+        .play()
+        .then(() => {
+          hasPlayedOnce = true;
+        })
+        .catch(() => {
+          if (!hasPlayedOnce) setUseStaticFallback(true);
+        });
     };
 
     // 4. Loop με κώδικα αντί για το `loop` του browser:
@@ -41,11 +57,38 @@ export function HeroCanvas() {
     };
     video.addEventListener("ended", restart);
 
-    // 5. "Ξεκόλλημα": αν το βίντεο δεν έχει προχωρήσει από τον προηγούμενο έλεγχο,
-    // το ξαναξεκινάμε από εκεί που ήταν (ή από την αρχή αν είναι στο τέλος).
+    // 5. Παίζει μόνο όσο φαίνεται: σταματά όταν κατεβαίνεις, ξαναρχίζει όταν ανεβαίνεις
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry?.isIntersecting ?? false;
+        if (isInView) {
+          play();
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(section);
+
+    // 6. Το ίδιο όταν φεύγεις και γυρνάς στην καρτέλα
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        play();
+      } else {
+        video.pause();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    // 7. "Ξεκόλλημα": όσο το βίντεο φαίνεται, αν δεν έχει προχωρήσει από τον προηγούμενο
+    // έλεγχο, το ξαναξεκινάμε από εκεί που ήταν (ή από την αρχή αν είναι στο τέλος).
     let lastTime = -1;
     const watchdog = window.setInterval(() => {
-      if (!video.isConnected) return;
+      if (!video.isConnected || !canPlay()) {
+        lastTime = -1;
+        return;
+      }
       const stuck = video.paused || video.currentTime === lastTime;
       if (stuck) {
         const nearEnd = video.duration > 0 && video.currentTime >= video.duration - 0.25;
@@ -64,12 +107,18 @@ export function HeroCanvas() {
 
     return () => {
       video.removeEventListener("ended", restart);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.clearInterval(watchdog);
     };
   }, []);
 
   return (
-    <section id={heroCanvasData.id} className="relative h-screen w-full overflow-hidden bg-[#040b18]">
+    <section
+      ref={sectionRef}
+      id={heroCanvasData.id}
+      className="relative h-screen w-full overflow-hidden bg-[#040b18]"
+    >
       {/* Background Media: Video ή καθαρό Fallback Image */}
       {useStaticFallback ? (
         <img

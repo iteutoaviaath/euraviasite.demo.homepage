@@ -86,10 +86,18 @@
   animation: scroll-right 34s linear infinite;
 }
 
-/* Παύση κίνησης όταν ο χρήστης περνά το ποντίκι πάνω από χορηγό */
-.marquee-viewport:hover .marquee-track,
-.marquee-viewport:focus-within .marquee-track {
-  animation-play-state: paused;
+/* Παύση κίνησης όταν ο χρήστης περνά το ποντίκι πάνω από χορηγό
+   (μόνο σε συσκευές με ποντίκι — στα κινητά το "hover" μένει κολλημένο μετά από tap) */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-viewport:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Μετά την επιστροφή από τη σελίδα ενός χορηγού (νέα καρτέλα), ο browser θεωρεί ότι
+   το ποντίκι είναι ακόμα πάνω από τα logos. Μέχρι να κουνηθεί, τα κρατάμε σε κίνηση. */
+.sponsors-section.is-force-running .marquee-viewport:hover .marquee-track {
+  animation-play-state: running;
 }
 
 /* Καθαρό container χωρίς πλαίσιο/κουτί */

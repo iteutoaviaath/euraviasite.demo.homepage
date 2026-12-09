@@ -1,3 +1,4 @@
+import {useEffect, useState} from "react";
 import { SPONSORS, sponsorsMarqueeText, type Sponsor } from "@/data/homeData";
 
 // Στυλ: SponsorsMarquee.css (φορτώνεται από styles/global.css)
@@ -83,8 +84,31 @@ export function SponsorsMarquee() {
   const topRow = SPONSORS.slice(0, midpoint);
   const bottomRow = SPONSORS.slice(midpoint);
 
+  // Όταν ο χρήστης γυρνάει στη σελίδα (π.χ. από τη σελίδα ενός χορηγού σε νέα καρτέλα),
+  // ο browser "θυμάται" το ποντίκι πάνω από τα logos και τα κρατάει σταματημένα.
+  // Τα κρατάμε σε κίνηση μέχρι να κουνηθεί πραγματικά το ποντίκι.
+  const [forceRun, setForceRun] = useState(false);
+
+  useEffect(() => {
+    const onReturn = () => {
+      if (document.visibilityState === "visible") setForceRun(true);
+    };
+    document.addEventListener("visibilitychange", onReturn);
+    window.addEventListener("focus", onReturn);
+    return () => {
+      document.removeEventListener("visibilitychange", onReturn);
+      window.removeEventListener("focus", onReturn);
+    };
+  }, []);
+
   return (
-    <section id={sponsorsMarqueeText.id} className="sponsors-section">
+    <section
+      id={sponsorsMarqueeText.id}
+      className={`sponsors-section ${forceRun ? "is-force-running" : ""}`}
+      onPointerMove={() => {
+        if (forceRun) setForceRun(false);
+      }}
+    >
       <div className="sponsors-header">
         <div>
           <span className="section-pill-title liquid-glass">{sponsorsMarqueeText.pill}</span>

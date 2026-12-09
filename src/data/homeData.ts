@@ -335,7 +335,7 @@ export const SPONSORS: Sponsor[] = [
     id: "sponsor-1",
     name: "Aegean Airlines",
     tier: "STRATOSPHERE",
-    url: "https://www.aegeanair.com/",
+    url: "https://en.aegeanair.com",
     description: "Aegean Airlines",
     logo: Aegean_Airlines2020,
   },
@@ -370,8 +370,7 @@ export const SPONSORS: Sponsor[] = [
     id: "sponsor-5",
     name: "axion energy",
     tier: "1ST CLASS",
-    // TODO: λείπει επαληθευμένο επίσημο URL — συμπληρώστε το όταν δοθεί
-    url: "",
+    url: "https://www.axionenergysa.gr",
     description: "axion energy",
     logo: axion_energy,
     isJpg: true,

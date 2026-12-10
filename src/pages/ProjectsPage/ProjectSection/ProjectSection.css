@@ -1,0 +1,77 @@
+/* ProjectSection — κοινό κέλυφος για κάθε project (HERMES, THE QUAD, ...). */
+
+/* ---------- Χρώμα του project ----------
+   Όλα τα χρωματιστά στοιχεία μέσα στην ενότητα (ημερομηνίες, ετικέτες, κουκκίδες,
+   διακρίσεις) διαβάζουν το --project-color. Νέο project με άλλο χρώμα = ένας νέος κανόνας εδώ. */
+.project-section[data-theme="thrust"] {
+  --project-color: var(--primary); /* πορτοκαλί — HERMES */
+  --project-glow: var(--shadow-glow-thrust);
+}
+
+.project-section[data-theme="plasma"] {
+  --project-color: var(--accent); /* τιρκουάζ — THE QUAD */
+  --project-glow: var(--shadow-glow-plasma);
+}
+
+/* ---------- Διάταξη ---------- */
+.project-section {
+  padding: 4rem 1.25rem;
+  /* Όταν πατάς το link στο island, ο τίτλος να μην κρύβεται κάτω από αυτό */
+  scroll-margin-top: 6rem;
+}
+
+.project-section__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.project-section__head {
+  max-width: 42rem;
+  margin-bottom: 3rem;
+}
+
+.project-section__kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--project-color);
+}
+
+.project-section__title {
+  margin-top: 0.75rem;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.project-section__text {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+}
+
+/* Κάρτα χωρίς φωτογραφία: σκούρο πλαίσιο με το όνομα (κοινό για timeline και gallery) */
+.uav-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--secondary), var(--void));
+  font-family: "Michroma", sans-serif;
+  font-size: 1.25rem;
+  color: color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+
+@media (min-width: 640px) {
+  .project-section__title {
+    font-size: 3rem;
+    line-height: 1.1;
+  }
+}
+
+@media (min-width: 768px) {
+  .project-section {
+    padding: 6rem 1.25rem;
+  }
+}

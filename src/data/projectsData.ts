@@ -2,14 +2,29 @@
  * Κείμενα, εικόνες και IDs της σελίδας /projects.
  * Κάθε export αντιστοιχεί σε ένα section του pages/ProjectsPage.
  */
+import { Home, Mail, Plane } from "lucide-react";
+import { TbDrone } from "react-icons/tb";
+
 import hermesFlight from "@/assets/img/hermes_vii_flight.jpg";
 import quadImg from "@/assets/img/quad_dusk.jpg";
+import teamImg from "@/assets/img/team_acc.jpg";
+
+import { SECTION_IDS, type NavItem } from "./siteData";
+import type { Theme } from "./homeData";
 
 /** Τα id των ενοτήτων της σελίδας /projects. */
 export const PROJECTS_SECTION_IDS = {
   hermes: "hermes",
   quad: "quad",
 } as const;
+
+/** Τα links του liquid glass island σε αυτή τη σελίδα. */
+export const PROJECTS_ISLAND_ITEMS: NavItem[] = [
+  { id: "home", label: { en: "HOME", gr: "ΑΡΧΙΚΗ" }, href: `/#${SECTION_IDS.top}`, icon: Home },
+  { id: PROJECTS_SECTION_IDS.hermes, label: { en: "HERMES", gr: "HERMES" }, href: `#${PROJECTS_SECTION_IDS.hermes}`, icon: Plane },
+  { id: PROJECTS_SECTION_IDS.quad, label: { en: "THE QUAD", gr: "THE QUAD" }, href: `#${PROJECTS_SECTION_IDS.quad}`, icon: TbDrone },
+  { id: SECTION_IDS.contact, label: { en: "CONTACT", gr: "ΕΠΙΚΟΙΝΩΝΙΑ" }, href: `#${SECTION_IDS.contact}`, icon: Mail },
+];
 
 /** Ένα UAV (μία κάρτα στη gallery). */
 export type Uav = {
@@ -36,6 +51,8 @@ export type UavSection = {
   title: string;
   text: string;
   items: Uav[];
+  /** Χρώμα του project: "thrust" = πορτοκαλί, "plasma" = τιρκουάζ. */
+  theme: Theme;
 };
 
 /** Προσωρινό κείμενο για όσα UAV δεν έχουν ακόμα περιγραφή. */
@@ -49,19 +66,18 @@ export const projectsMeta = {
 
 /* ---------- Εισαγωγή ---------- */
 export const projectsIntro = {
-  backHomeLabel: "← Αρχική",
+  /** Φωτογραφία φόντου (διακοσμητική — ο τίτλος λέει ήδη τι είναι η σελίδα). */
+  image: teamImg,
   title: "Projects",
   text: "Σχεδιάζουμε, κατασκευάζουμε και πετάμε UAV σε διεθνείς διαγωνισμούς.",
-  jumpLinks: [
-    { label: "HERMES", targetId: PROJECTS_SECTION_IDS.hermes },
-    { label: "THE QUAD", targetId: PROJECTS_SECTION_IDS.quad },
-  ],
 };
 
 
 /* ---------- HERMES (από το νεότερο στο παλιότερο) ---------- */
 export const hermesSection: UavSection = {
   id: PROJECTS_SECTION_IDS.hermes,
+  /*thrust = πορτοκαλί*/
+  theme: "thrust",
   kicker: "Fixed-wing UAV · 2011 → σήμερα",
   title: "HERMES",
   text: "Από το 2011 σχεδιάζουμε μια οικογένεια ηλεκτρικών UAV. Κάθε γενιά χτίζει πάνω στην προηγούμενη.",
@@ -139,6 +155,8 @@ export const hermesSection: UavSection = {
 /* ---------- THE QUAD ---------- */
 export const quadSection: UavSection = {
   id: PROJECTS_SECTION_IDS.quad,
+  /*plasma = τιρκουάζ*/
+  theme: "plasma",
   kicker: "Autonomous drone · 2026",
   title: "THE QUAD",
   text: "Ένα αυτόνομο quadcopter με computer vision και αυτόματο έλεγχο, που ολοκληρώνει αποστολές χωρίς πιλότο.",

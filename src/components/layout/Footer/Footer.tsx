@@ -72,7 +72,9 @@ export function Footer({ lang = "en" }: FooterProps) {
               <ul className="ea-footer-list">
                 <li>
                   <MapPin className="w-4 h-4 shrink-0 text-white" />
-                  <span>{contact.location}</span>
+                  <a href={contact.mapsUrl} target="_blank" rel="noreferrer">
+                    {contact.location}
+                  </a>
                 </li>
                 <li>
                   <Mail className="w-4 h-4 shrink-0 text-white" />

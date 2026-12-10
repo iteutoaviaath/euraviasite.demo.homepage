@@ -1,28 +1,17 @@
-import { Link } from "@tanstack/react-router";
-
 import { projectsIntro } from "@/data/projectsData";
+
+// Στυλ: ProjectsIntro.css (φορτώνεται από styles/global.css)
 
 export function ProjectsIntro() {
   return (
-    <section className="px-5 pb-4 pt-28 md:pt-36">
-      <div className="mx-auto max-w-6xl">
-        <Link to="/" className="label-mono text-muted-foreground transition-colors hover:text-foreground">
-          {projectsIntro.backHomeLabel}
-        </Link>
-        <h1 className="mt-6 text-4xl font-extrabold text-gradient sm:text-6xl">{projectsIntro.title}</h1>
-        <p className="mt-4 max-w-xl text-muted-foreground md:text-lg">{projectsIntro.text}</p>
+    <section className="projects-intro">
+      {/* Φωτογραφία φόντου + σκούρο σβήσιμο από πάνω της */}
+      <img src={projectsIntro.image} alt="" aria-hidden className="projects-intro__bg" />
+      <div aria-hidden className="projects-intro__scrim" />
 
-        <nav className="mt-8 flex flex-wrap gap-3">
-          {projectsIntro.jumpLinks.map((link) => (
-            <a
-              key={link.targetId}
-              href={`#${link.targetId}`}
-              className="label-mono glass rounded-full px-4 py-2 text-foreground transition-colors hover:text-primary"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+      <div className="projects-intro__inner">
+        <h1 className="projects-intro__title">{projectsIntro.title}</h1>
+        <p className="projects-intro__text">{projectsIntro.text}</p>
       </div>
     </section>
   );

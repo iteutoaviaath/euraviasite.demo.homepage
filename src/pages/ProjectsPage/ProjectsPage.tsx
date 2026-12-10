@@ -1,10 +1,14 @@
 import { Starfield } from "@/components/common/Starfield/Starfield";
-import { hermesSection, quadSection } from "@/data/projectsData";
+import { Footer } from "@/components/layout/Footer/Footer";
+import { Navbar } from "@/components/layout/Navbar/Navbar";
+import { hermesSection, PROJECTS_ISLAND_ITEMS, quadSection } from "@/data/projectsData";
 import { useReveal } from "@/hooks/useReveal";
 
 import { ProjectsIntro } from "./ProjectsIntro/ProjectsIntro";
 import { UavGallery } from "./UavGallery/UavGallery";
 import { UavTimeline } from "./UavTimeline/UavTimeline";
+
+// Στυλ: ProjectsPage.css (φορτώνεται από styles/global.css)
 
 /** Η σελίδα /projects. Εδώ ορίζεται μόνο η ΣΕΙΡΑ των sections — κάθε section ζει στον φάκελό του. */
 export function ProjectsPage() {
@@ -12,11 +16,13 @@ export function ProjectsPage() {
   useReveal();
 
   return (
-    <div className="relative overflow-x-hidden">
+    <div className="projects-page">
       <Starfield />
+      <Navbar islandItems={PROJECTS_ISLAND_ITEMS} />
       <ProjectsIntro />
       <UavTimeline section={hermesSection} />
       <UavGallery section={quadSection} />
+      <Footer />
     </div>
   );
 }

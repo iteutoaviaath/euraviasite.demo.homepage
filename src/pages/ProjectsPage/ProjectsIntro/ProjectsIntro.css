@@ -1,0 +1,77 @@
+/* ProjectsIntro — ο τίτλος στην κορυφή της σελίδας /projects, πάνω σε φωτογραφία. */
+
+.projects-intro {
+  position: relative;
+  /* Το isolation κρατάει τη φωτογραφία και το σβήσιμο (z-index αρνητικό) μέσα στο section */
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: 60vh;
+  /* Κενό από πάνω ώστε να μην κρύβεται ο τίτλος κάτω από το header */
+  padding: 7rem 1.25rem 3rem;
+}
+
+/* Η φωτογραφία φόντου */
+.projects-intro__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Σκούρο σβήσιμο: σκοτεινό αριστερά (για το κείμενο) και κάτω (λιώνει στο φόντο της σελίδας) */
+.projects-intro__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgba(8, 12, 28, 0.65) 0%, transparent 65%),
+    linear-gradient(to bottom, rgba(8, 12, 28, 0.55) 0%, rgba(8, 12, 28, 0.3) 45%, rgb(8, 12, 28) 100%);
+}
+
+.projects-intro__inner {
+  position: relative;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.projects-intro__title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  /* Χώρος για την "ουρά" των j, g, p — αλλιώς το gradient την κόβει */
+  padding-bottom: 0.15em;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.projects-intro__text {
+  margin-top: 1rem;
+  max-width: 36rem;
+  /* Λίγο πιο φωτεινό από το συνηθισμένο γκρι, για να διαβάζεται πάνω στη φωτογραφία */
+  color: color-mix(in oklab, var(--foreground) 82%, transparent);
+}
+
+@media (min-width: 640px) {
+  .projects-intro__title {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .projects-intro {
+    min-height: 70vh;
+    padding-top: 9rem;
+    padding-bottom: 4rem;
+  }
+
+  .projects-intro__text {
+    font-size: 1.125rem;
+  }
+}

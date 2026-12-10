@@ -2,6 +2,7 @@
  * Κοινά δεδομένα για όλο το site: IDs ενοτήτων, μενού, στοιχεία επικοινωνίας, footer.
  * Αλλάζεις κείμενο εδώ — όχι μέσα στα components.
  */
+import type { ComponentType } from "react";
 import {
   Award,
   Home,
@@ -15,6 +16,8 @@ import {
   Youtube,
   type LucideIcon,
 } from "lucide-react";
+import { FaTiktok } from "react-icons/fa6";
+
 import logo from "@/assets/img/logo_white.jpg";
 
 /** Τα id των ενοτήτων της αρχικής. Χρησιμοποιούνται στα sections ΚΑΙ στα links του μενού. */
@@ -46,11 +49,14 @@ export const brand = {
 /** Γλώσσες που υποστηρίζει το μενού. */
 export type Lang = "en" | "gr";
 
+/** Εικονίδιο του μενού: δέχεται είτε icon του lucide-react είτε του react-icons. */
+export type NavIcon = ComponentType<{ className?: string; strokeWidth?: number }>;
+
 export type NavItem = {
   id: string;
   label: Record<Lang, string>;
   href: string;
-  icon: LucideIcon;
+  icon: NavIcon;
 };
 
 /** Τα links του Navbar, με τη σειρά που εμφανίζονται. Το id είναι το id της ενότητας στη σελίδα. */
@@ -79,14 +85,12 @@ export const NAV_ITEMS: NavItem[] = [
     href: `#${SECTION_IDS.sponsors}`,
     icon: Award,
   },
-  
-  { 
-    id: SECTION_IDS.projects, 
-    label: { en: "PROJECTS", gr: "ΕΡΓΑ" }, 
-    href: "/projects", 
-    icon: Rocket 
+  {
+    id: SECTION_IDS.projects,
+    label: { en: "PROJECTS", gr: "ΕΡΓΑ" },
+    href: "/projects",
+    icon: Rocket,
   },
-  
   {
     id: SECTION_IDS.crew,
     label: { en: "CREW", gr: "ΟΜΑΔΑ" },
@@ -100,6 +104,16 @@ export const NAV_ITEMS: NavItem[] = [
     icon: Mail,
   },
 ];
+
+/**
+ * Τα links του σταθερού top header — ίδια σε ΟΛΕΣ τις σελίδες.
+ * Είναι τα NAV_ITEMS, αλλά τα "#section" γίνονται "/#section",
+ * ώστε από οποιαδήποτε σελίδα να πηγαίνουν στο αντίστοιχο section της αρχικής.
+ */
+export const TOP_NAV_ITEMS: NavItem[] = NAV_ITEMS.map((item) => ({
+  ...item,
+  href: item.href.startsWith("#") ? `/${item.href}` : item.href,
+}));
 
 export const navbarText = {
   brandTitle: "EUROAVIA ATHENS",
@@ -122,6 +136,9 @@ export type FooterLink = {
   external?: boolean;
 };
 
+/** Εικονίδιο social: δέχεται είτε icon του lucide-react είτε του react-icons. */
+type SocialIcon = ComponentType<{ className?: string }>;
+
 export const footerData = {
   brandTitle: "EUROAVIA ATHENS",
   brandSubtitle: "THE EUROPEAN ASSOCIATION OF AEROSPACE STUDENTS",
@@ -130,12 +147,12 @@ export const footerData = {
   navigation: {
     title: { en: "NAVIGATION", gr: "ΠΛΟΗΓΗΣΗ" },
     links: [
-      { label: { en: "Home", gr: "Αρχική" }, href: `#${SECTION_IDS.top}` },
-      { label: { en: "News", gr: "Νέα" }, href: `#${SECTION_IDS.news}` },
-      { label: { en: "About Us", gr: "Σχετικά" }, href: `#${SECTION_IDS.about}` },
-      { label: { en: "Projects", gr: "Έργα" }, href: `#${SECTION_IDS.projects}` },
-      { label: { en: "The Ground Crew", gr: "Ομάδα" }, href: `#${SECTION_IDS.crew}` },
-      { label: { en: "Sponsors", gr: "Χορηγοί" }, href: `#${SECTION_IDS.sponsors}` },
+      { label: { en: "Home", gr: "Αρχική" }, href: `/#${SECTION_IDS.top}` },
+      { label: { en: "News", gr: "Νέα" }, href: `/#${SECTION_IDS.news}` },
+      { label: { en: "About Us", gr: "Σχετικά" }, href: `/#${SECTION_IDS.about}` },
+      { label: { en: "Projects", gr: "Έργα" }, href: "/projects" },
+      { label: { en: "The Ground Crew", gr: "Ομάδα" }, href: `/#${SECTION_IDS.crew}` },
+      { label: { en: "Sponsors", gr: "Χορηγοί" }, href: `/#${SECTION_IDS.sponsors}` },
     ] satisfies FooterLink[],
   },
 
@@ -153,9 +170,12 @@ export const footerData = {
     ] satisfies FooterLink[],
   },
 
-  contact: {
+    contact: {
     title: { en: "LOCATION & CONTACT", gr: "ΤΟΠΟΘΕΣΙΑ & ΕΠΙΚΟΙΝΩΝΙΑ" },
     location: "Athens, Greece",
+    /** Πού οδηγεί το κλικ στην τοποθεσία: κτίριο ΑΝΥΜ, Πολυτεχνειούπολη Ζωγράφου (Google Maps). */
+    mapsUrl:
+      "https://www.google.com/maps/place/Aerodynamics,+Naval+Architecture+%26+Hydrodynamic+Engines+Building+(ANYM)/@37.9783137,23.7832479,17z/data=!3m1!4b1!4m6!3m5!1s0x14a197626e253fd9:0x9ddbd27acc72f271!8m2!3d37.9783137!4d23.7858228!16s%2Fg%2F11rv5j8rq1",
     email: "info@euroavia-athens.gr",
   },
 
@@ -168,10 +188,11 @@ export const footerData = {
   },
 
   socials: [
-    { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin },
-    { label: "Instagram", href: "https://instagram.com", icon: Instagram },
-    { label: "YouTube", href: "https://youtube.com", icon: Youtube },
-  ] satisfies { label: string; href: string; icon: LucideIcon }[],
+    { label: "LinkedIn", href: "https://gr.linkedin.com/company/euroavia-athens", icon: Linkedin },
+    { label: "Instagram", href: "https://www.instagram.com/euroavia_athens/", icon: Instagram },
+    { label: "YouTube", href: "https://www.youtube.com/c/euroaviaathens", icon: Youtube },
+    { label: "TikTok", href: "https://www.tiktok.com/@euroavia_athens", icon: FaTiktok },
+  ] satisfies { label: string; href: string; icon: SocialIcon }[],
 
   copyrightName: "EUROAVIA ATHENS",
   copyrightText: "All Rights Reserved",

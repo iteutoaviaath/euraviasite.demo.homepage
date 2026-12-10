@@ -21,6 +21,11 @@
 @import "../pages/HomePage/QuadSection/QuadSection.css";
 @import "../pages/HomePage/NewsSection/NewsSection.css";
 @import "../pages/HomePage/SponsorsSection/SponsorsMarquee.css";
+@import "../pages/ProjectsPage/ProjectsPage.css";
+@import "../pages/ProjectsPage/ProjectsIntro/ProjectsIntro.css";
+@import "../pages/ProjectsPage/ProjectSection/ProjectSection.css";
+@import "../pages/ProjectsPage/UavTimeline/UavTimeline.css";
+@import "../pages/ProjectsPage/UavGallery/UavGallery.css";
 
 
 /* Το Tailwind σαρώνει όλο το src/ για classes */

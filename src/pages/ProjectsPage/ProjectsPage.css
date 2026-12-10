@@ -1,0 +1,5 @@
+/* ProjectsPage — το "κέλυφος" της σελίδας /projects. */
+.projects-page {
+  position: relative;
+  overflow-x: hidden;
+}

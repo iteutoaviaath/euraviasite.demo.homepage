@@ -1,0 +1,143 @@
+/* UavTimeline — κάθετο timeline με κάρτες εναλλάξ αριστερά/δεξιά.
+   Τα χρώματα (--project-color, --project-glow) έρχονται από το ProjectSection.css. */
+
+.uav-timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Η γραμμή του χρόνου — αριστερά στο κινητό, στη μέση από 768px */
+.uav-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1rem;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--project-color),
+    color-mix(in oklab, var(--project-color) 40%, transparent),
+    transparent
+  );
+}
+
+.uav-timeline__item {
+  position: relative;
+  margin-bottom: 2.5rem;
+  padding-left: 3rem;
+}
+
+/* Η κουκκίδα πάνω στη γραμμή */
+.uav-timeline__dot {
+  position: absolute;
+  top: 1.5rem;
+  left: 11px;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: var(--project-color);
+}
+
+/* Κάρτα */
+.uav-timeline__card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--background) 55%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.uav-timeline__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.uav-timeline__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uav-timeline__body {
+  padding: 1.25rem;
+}
+
+.uav-timeline__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.uav-timeline__year {
+  font-family: "Michroma", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--project-color);
+}
+
+.uav-timeline__result {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--project-color);
+}
+
+.uav-timeline__name {
+  margin-top: 0.5rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.uav-timeline__event {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+/* Διάκριση (π.χ. βάθρο): κουκκίδα με λάμψη + χρωματιστό περίγραμμα κάρτας */
+.uav-timeline__item.is-highlight .uav-timeline__dot {
+  box-shadow: var(--project-glow);
+}
+
+.uav-timeline__item.is-highlight .uav-timeline__card {
+  border-color: color-mix(in oklab, var(--project-color) 60%, transparent);
+}
+
+/* Από 768px: γραμμή στη μέση, κάρτες εναλλάξ αριστερά/δεξιά */
+@media (min-width: 768px) {
+  .uav-timeline::before {
+    left: 50%;
+  }
+
+  .uav-timeline__item {
+    width: 50%;
+    padding-left: 0;
+    padding-right: 3rem;
+  }
+
+  .uav-timeline__dot {
+    left: auto;
+    right: -0.375rem;
+  }
+
+  .uav-timeline__item--right {
+    margin-left: auto;
+    padding-left: 3rem;
+    padding-right: 0;
+  }
+
+  .uav-timeline__item--right .uav-timeline__dot {
+    left: -0.375rem;
+    right: auto;
+  }
+}

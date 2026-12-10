@@ -22,6 +22,7 @@
 @import "../pages/HomePage/NewsSection/NewsSection.css";
 @import "../pages/HomePage/SponsorsSection/SponsorsMarquee.css";
 
+
 /* Το Tailwind σαρώνει όλο το src/ για classes */
 @source "..";
 

@@ -79,12 +79,14 @@ export const NAV_ITEMS: NavItem[] = [
     href: `#${SECTION_IDS.sponsors}`,
     icon: Award,
   },
-  {
-    id: SECTION_IDS.projects,
-    label: { en: "PROJECTS", gr: "ΕΡΓΑ" },
-    href: `#${SECTION_IDS.projects}`,
-    icon: Rocket,
+  
+  { 
+    id: SECTION_IDS.projects, 
+    label: { en: "PROJECTS", gr: "ΕΡΓΑ" }, 
+    href: "/projects", 
+    icon: Rocket 
   },
+  
   {
     id: SECTION_IDS.crew,
     label: { en: "CREW", gr: "ΟΜΑΔΑ" },

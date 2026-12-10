@@ -33,6 +33,8 @@ export function Navbar({ lang = "en", onToggleLang }: NavbarProps) {
 
       // Ταξινόμηση των υπαρκτών sections με βάση την πραγματική τους θέση στη σελίδα
       const sections = NAV_ITEMS.map((item): SectionPosition | null => {
+        // Links σε άλλη σελίδα (π.χ. "/projects") δεν είναι sections αυτής της σελίδας
+        if (!item.href.startsWith("#")) return null;
         const el = document.querySelector(item.href);
         if (!el) return null;
         return {

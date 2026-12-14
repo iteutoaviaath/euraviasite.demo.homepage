@@ -1,0 +1,109 @@
+/* =========================================
+   HERMES 3D — ΓΕΝΙΚΑ ΤΗΣ ΣΕΛΙΔΑΣ /projects/hermes
+   Όλα κάτω από .hermes3d ώστε να μην επηρεάζουν το υπόλοιπο site.
+   ========================================= */
+.hermes3d {
+  --bg-deep: #090a0d;
+  --panel-bg: rgba(20, 22, 28, 0.48);
+  --panel-bg-hover: rgba(26, 29, 36, 0.62);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(255, 255, 255, 0.22);
+  --text-pure: #ffffff;
+  --text-body: #cfd3dc;
+  --text-dim: #7f8695;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  color: var(--text-pure);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hermes3d *,
+.hermes3d *::before,
+.hermes3d *::after {
+  box-sizing: border-box;
+}
+
+.hermes3d h1,
+.hermes3d h2,
+.hermes3d p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Η σελίδα (html/body) παίρνει το σκούρο φόντο του hangar μόνο όταν είμαστε εδώ */
+html:has(.hermes3d),
+html:has(.hermes3d) body {
+  background-color: #090a0d;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   CUSTOM SCROLLBAR (μόνο σε αυτή τη σελίδα)
+   ========================================= */
+html:has(.hermes3d) ::-webkit-scrollbar {
+  width: 5px;
+}
+html:has(.hermes3d) ::-webkit-scrollbar-track {
+  background: #090a0d;
+}
+html:has(.hermes3d) ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+html:has(.hermes3d) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* =========================================
+   LAYOUT ΤΩΝ SECTIONS (ένα ανά βήμα του scroll)
+   ========================================= */
+.hermes3d .ui-layer {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hermes3d .interactive {
+  pointer-events: auto;
+}
+
+.hermes3d .section {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 8vw;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.hermes3d .section.right {
+  justify-content: flex-end;
+}
+
+.hermes3d .section.center {
+  justify-content: center;
+  text-align: center;
+}
+
+/* =========================================
+   MOBILE (max-width: 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  .hermes3d .section,
+  .hermes3d .section.right,
+  .hermes3d .section.center {
+    align-items: flex-end;
+    padding-bottom: 2vh;
+  }
+
+  .hermes3d .hide-on-mobile {
+    display: none;
+  }
+}

@@ -5,6 +5,7 @@ import { hermesSection, PROJECTS_ISLAND_ITEMS, quadSection } from "@/data/projec
 import { useReveal } from "@/hooks/useReveal";
 
 import { ProjectsIntro } from "./ProjectsIntro/ProjectsIntro";
+import { ProjectsShowcase } from "./ProjectsShowcase/ProjectsShowcase";
 import { UavGallery } from "./UavGallery/UavGallery";
 import { UavTimeline } from "./UavTimeline/UavTimeline";
 
@@ -20,6 +21,7 @@ export function ProjectsPage() {
       <Starfield />
       <Navbar islandItems={PROJECTS_ISLAND_ITEMS} />
       <ProjectsIntro />
+      <ProjectsShowcase />
       <UavTimeline section={hermesSection} />
       <UavGallery section={quadSection} />
       <Footer />

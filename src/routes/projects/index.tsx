@@ -5,7 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { projectsMeta } from "@/data/projectsData";
 import { ProjectsPage } from "@/pages/ProjectsPage/ProjectsPage";
 
-export const Route = createFileRoute("/projects")({
+export const Route = createFileRoute("/projects/")({
   head: () => ({
     meta: [
       { title: projectsMeta.title },

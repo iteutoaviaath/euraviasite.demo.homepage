@@ -1,0 +1,147 @@
+/* Όλοι οι selectors είναι κάτω από .hermes3d ώστε να μην "ακουμπάνε" το υπόλοιπο site. */ /* =========================================
+   GLISSE GLASS CARDS & SCROLL TRANSITIONS
+   ========================================= */
+.hermes3d .card {
+  max-width: 460px;
+  border-radius: 16px;
+  padding: 2.2rem 2.2rem;
+  cursor: pointer;
+
+  /* Το glass effect έρχεται από τη glisse — κρατάμε μόνο ένα ελαφρύ dark tint */
+  background: rgba(15, 23, 42, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.5);
+
+  transition:
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.hermes3d .card:hover {
+  background: var(--panel-bg-hover, rgba(15, 23, 42, 0.45));
+  border-color: var(--border-active, rgba(168, 85, 247, 0.45));
+  box-shadow: 0 45px 85px rgba(0, 0, 0, 0.68);
+  transform: translateY(0px) scale(1.02);
+}
+
+.hermes3d .card-pop-hidden {
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  pointer-events: none;
+}
+
+.hermes3d .card-pop-active {
+  opacity: 1;
+  transform: translateY(0px) scale(1);
+  pointer-events: auto;
+}
+
+/* =========================================
+   TYPOGRAPHY INSIDE CARDS
+   ========================================= */
+.hermes3d .tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-dim);
+  margin-bottom: 0.85rem;
+  display: block;
+}
+
+.hermes3d .card h1,
+.hermes3d .card h2 {
+  /* Το site βάζει Michroma στα h1/h2 — εδώ κρατάμε τη γραμματοσειρά του mockup */
+  font-family: var(--font-sans);
+  text-transform: none;
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.9rem;
+  color: var(--text-pure);
+}
+
+.hermes3d .card p {
+  color: var(--text-body);
+  line-height: 1.65;
+  font-size: 0.92rem;
+  font-weight: 300;
+  margin-bottom: 1.6rem;
+}
+
+/* =========================================
+   SPECS METRICS GRID
+   ========================================= */
+.hermes3d .specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1.25rem;
+}
+
+.hermes3d .spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--font-mono);
+}
+
+.hermes3d .spec-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.hermes3d .spec-val {
+  font-size: 0.95rem;
+  color: var(--text-pure);
+  font-weight: 500;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS (CARDS)
+   ========================================= */
+@media (max-width: 768px) {
+  .hermes3d .card {
+    padding: 1rem;
+    max-height: 40vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(15, 23, 42, 0.42);
+  }
+
+  .hermes3d .tag {
+    font-size: 0.65rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .hermes3d .card h1,
+  .hermes3d .card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .hermes3d .card p {
+    font-size: 0.85rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .hermes3d .specs-grid {
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+
+  .hermes3d .spec-label {
+    font-size: 0.6rem;
+  }
+
+  .hermes3d .spec-val {
+    font-size: 0.85rem;
+  }
+}

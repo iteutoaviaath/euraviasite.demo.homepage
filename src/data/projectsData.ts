@@ -8,6 +8,9 @@ import { TbDrone } from "react-icons/tb";
 import hermesFlight from "@/assets/img/hermes_vii_flight.jpg";
 import quadImg from "@/assets/img/quad_dusk.jpg";
 import teamImg from "@/assets/img/team_acc.jpg";
+import hermes3D from "@/assets/img/3dHermes.png";
+import quad3D from "@/assets/img/3dQuad.png";
+import marketingImg from "@/assets/img/projects_showcase_marketing.png";
 
 import { SECTION_IDS, type NavItem } from "./siteData";
 import type { Theme } from "./homeData";
@@ -70,6 +73,58 @@ export const projectsIntro = {
   image: teamImg,
   title: "Projects",
   text: "Σχεδιάζουμε, κατασκευάζουμε και πετάμε UAV σε διεθνείς διαγωνισμούς.",
+};
+
+/* ---------- Showcase: 3 εικόνες-links (3D HERMES, 3D QUAD, Marketing) ---------- */
+export type ShowcaseLink = {
+  id: string;
+  /** Μικρή ετικέτα πάνω από τον τίτλο. */
+  kicker: string;
+  title: string;
+  /** Προαιρετική μία πρόταση κάτω από τον τίτλο. */
+  text?: string;
+  href: string;
+  /** Αν λείπει, το πλαίσιο δείχνει σκούρο φόντο. */
+  image?: string;
+  imageAlt?: string;
+  /** Χρώμα: "thrust" = πορτοκαλί, "plasma" = τιρκουάζ, χωρίς = λευκό. */
+  theme?: Theme;
+  /** true → ανοίγει σε νέα καρτέλα (π.χ. εξωτερικό 3D viewer). */
+  external?: boolean;
+};
+
+export const projectsShowcase: {
+  /** Οι δύο πάνω, δίπλα-δίπλα. */
+  top: [ShowcaseLink, ShowcaseLink];
+  /** Η μία κάτω, σε όλο το πλάτος. */
+  wide: ShowcaseLink;
+} = {
+  top: [
+    {
+      id: "hermes-3d",
+      kicker: "meet",
+      title: "HERMES VIII",
+      href: "/projects/hermes",
+      image: hermes3D,
+      theme: "thrust",
+    },
+    {
+      id: "quad-3d",
+      kicker: "meet",
+      title: "THE QUAD",
+      href: "/projects/quad",
+      image: quad3D,
+      theme: "plasma",
+    },
+  ],
+  wide: {
+    id: "marketing",
+    kicker: "The team behind the team",
+    title: "Marketing",
+    text: "Events, χορηγίες, social media και creative design.",
+    href: "#",
+    image: marketingImg,
+  },
 };
 
 

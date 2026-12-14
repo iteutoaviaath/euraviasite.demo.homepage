@@ -1,0 +1,208 @@
+/* Όλοι οι selectors είναι κάτω από .hermes3d ώστε να μην "ακουμπάνε" το υπόλοιπο site. */ /* =========================================
+   NAVBAR & HEADER
+   ========================================= */
+.hermes3d .navbar {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+
+  /* Αφήνει κενό δεξιά και αριστερά. Προαιρετικά ορίζεις και ένα μέγιστο πλάτος. */
+  width: calc(100% - 4rem);
+  max-width: 1400px;
+
+  padding: 1.2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+
+  /* ΒΑΣΙΚΗ ΚΑΤΑΣΤΑΣΗ: Ρεαλιστικό φωτεινό γυαλί */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+
+  /* Πλήρες περίγραμμα και στρογγυλεμένες γωνίες */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+
+  /* Πιο έντονη σκιά για να τονιστεί η αιώρηση πάνω από τον 3D καμβά */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+
+  /* Προσθήκη transition για ομαλή εμφάνιση/απόκρυψη */
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s ease;
+}
+
+.hermes3d .navbar:hover {
+  /* Διατηρούμε το κεντράρισμα και προσθέτουμε 2% μεγέθυνση */
+  transform: translateX(-50%) scale(1.02);
+
+  /* Κάνουμε το γυαλί ελαφρώς πιο "γεμάτο" χρωματικά για να τονιστεί το focus */
+  background: rgba(9, 10, 13, 0.85);
+
+  /* Αυξάνουμε τη σκιά για να φαίνεται ότι το navbar έρχεται πιο κοντά στον χρήστη */
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.5);
+}
+
+.hermes3d .navbar-hidden {
+  /* Το μετακινεί προς τα πάνω. Διατηρούμε το translateX(-50%) για να παραμείνει στο κέντρο */
+  transform: translate(-50%, -150%);
+}
+.hermes3d .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  color: var(--text-pure);
+}
+
+.hermes3d .brand-dot {
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 50%;
+  opacity: 0.85;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+/* =========================================
+   ΑΡΙΣΤΕΡΗ ΠΛΕΥΡΑ: ΚΟΥΜΠΙ ΕΠΙΣΤΡΟΦΗΣ + BRAND
+   ========================================= */
+.hermes3d .navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.hermes3d .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-body);
+  text-decoration: none;
+  padding: 0.5rem 0.95rem 0.5rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(9, 10, 13, 0.45);
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.hermes3d .back-link:hover {
+  color: var(--text-pure);
+  border-color: var(--border-active);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hermes3d .back-link-icon {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s ease;
+}
+
+.hermes3d .back-link:hover .back-link-icon {
+  transform: translateX(-3px);
+}
+
+/* =========================================
+   HIGH-END MINIMAL BUTTON (CAD TOGGLE)
+   ========================================= */
+.hermes3d .xray-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  border-color: rgba(255, 255, 255, 0.4); /* Πιο φωτεινό περίγραμμα */
+  background: rgba(9, 10, 13, 0.65);
+  backdrop-filter: blur(10px);
+  color: var(--text-body);
+  box-shadow:
+    0 0 20px rgba(255, 255, 255, 0.15),
+    inset 0 0 10px rgba(255, 255, 255, 0.05);
+  /* Κάνει την ίδια τη γραμματοσειρά να φωσφορίζει ελαφρώς */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hermes3d .xray-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-active);
+  color: var(--text-pure);
+}
+
+.hermes3d .xray-btn.active {
+  background: #9333ea;
+  color: var(--bg-deep);
+  border-color: #9333ea;
+  font-weight: 600;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS (NAVBAR)
+   ========================================= */
+@media (max-width: 768px) {
+  /* 1. Συμπίεση του Navbar */
+  .hermes3d .navbar {
+    width: calc(100% - 24px);
+    top: 12px;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    gap: 0.6rem;
+  }
+
+  .hermes3d .navbar-left {
+    gap: 0.7rem;
+    min-width: 0;
+  }
+
+  /* Με το κουμπί επιστροφής ο χώρος στενεύει: μία γραμμή, με "…" αν δεν χωράει */
+  .hermes3d .brand {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .hermes3d .brand-dot {
+    flex-shrink: 0;
+  }
+
+  .hermes3d .brand span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Στο κινητό μένει μόνο το βελάκι */
+  .hermes3d .back-link span {
+    display: none;
+  }
+
+  .hermes3d .back-link {
+    padding: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  /* 2. Προσαρμογή του κουμπιού (μικρότερο padding) */
+  .hermes3d .xray-btn {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}

@@ -26,6 +26,14 @@
 @import "../pages/ProjectsPage/ProjectSection/ProjectSection.css";
 @import "../pages/ProjectsPage/UavTimeline/UavTimeline.css";
 @import "../pages/ProjectsPage/UavGallery/UavGallery.css";
+@import "../pages/ProjectsPage/ProjectsShowcase/ProjectsShowcase.css";
+@import "../pages/ProjectsPage/HermesPage/HermesPage.css";
+@import "../pages/ProjectsPage/HermesPage/HangarNavbar/HangarNavbar.css";
+@import "../pages/ProjectsPage/HermesPage/LoadingScreen/LoadingScreen.css";
+@import "../pages/ProjectsPage/HermesPage/StoryOverlay/StoryOverlay.css";
+@import "../pages/ProjectsPage/HermesPage/SceneCanvas/SceneCanvas.css";
+@import "../pages/ProjectsPage/QuadPage/QuadPage.css";
+@import "../pages/ProjectsPage/QuadPage/SensorPanel/SensorPanel.css";
 
 
 /* Το Tailwind σαρώνει όλο το src/ για classes */

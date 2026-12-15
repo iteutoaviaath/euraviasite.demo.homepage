@@ -2,23 +2,12 @@
  * Όλα τα κείμενα, οι λεζάντες και οι εικόνες της αρχικής σελίδας.
  * Κάθε export αντιστοιχεί σε ένα section του pages/HomePage.
  */
-import {
-  Award,
-  Cpu,
-  Eye,
-  Globe,
-  Navigation,
-  Radar,
-  ScanSearch,
-  Target,
-  Telescope,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { Award, Cpu, Eye, Plane, Radar, ScanSearch, Users, type LucideIcon } from "lucide-react";
 
 import hermes8Img from "@/assets/img/hermes_8.webp";
 import hermesGlider from "@/assets/img/hermes_glider.jpg";
 import quadImg from "@/assets/img/quad_dusk.jpg";
+import euroaviaLogo from "@/assets/img/euroavia_international_logo.svg";
 import teamImg from "@/assets/img/team_acc.webp";
 import nfcImg from "@/assets/img/nfc_hamburg.jpg";
 import workshopImg from "@/assets/img/workshop.webp";
@@ -48,9 +37,9 @@ export type Theme = "thrust" | "plasma";
 export const homeMeta = {
   title: "EUROAVIA Athens — Σχεδιάζουμε UAV & αυτόνομα drones",
   description:
-    "Η φοιτητική ομάδα αεροδιαστημικής του ΕΜΠ. Κατασκευάζουμε το HERMES VII και ένα αυτόνομο quadcopter για διεθνείς διαγωνισμούς.",
+    "Ο Σύλλογος Αεροδιαστημικής του ΕΜΠ. Σχεδιάζουμε, κατασκευάζουμε και πετάμε μη επανδρωμένα αεροσκάφη: το HERMES VIII και ένα αυτόνομο quadcopter για διεθνείς διαγωνισμούς.",
   ogTitle: "EUROAVIA Athens — UAV & αυτόνομα drones",
-  ogDescription: "HERMES VII, The Quad Project και 20 χρόνια διεθνών διαγωνισμών αεροναυπηγικής.",
+  ogDescription: "HERMES VIII, The Quad Project και 20 χρόνια διεθνών διαγωνισμών αεροναυπηγικής.",
 };
 
 /* ---------- Hero Canvas (βίντεο) ---------- */
@@ -120,30 +109,45 @@ export const aboutData = {
   kicker: "Who we are",
   title: "Η Ευρωπαϊκή Ένωση Φοιτητών Αεροδιαστημικής στο ΕΜΠ",
   subtitle:
-    "Μη κερδοσκοπικός, εθελοντικός οργανισμός. Μέλος της EUROAVIA International με 40+ παραρτήματα σε όλη την Ευρώπη.",
+    "Είμαστε το τοπικό παράρτημα του πανευρωπαϊκού συλλόγου αεροδιαστημικής EUROAVIA, με έδρα το ΕΜΠ, και 100 ενεργά μέλη με διαφορετικό ακαδημαϊκό υπόβαθρο.",
+  /** Σύντομα στοιχεία του παραρτήματος (κάρτες κάτω από το κείμενο). */
+  facts: [
+    { value: "ΕΜΠ", label: "Αθήνα, Ελλάδα" },
+    { value: "2006", label: "Ίδρυση" },
+    { value: "100", label: "Ενεργά μέλη" },
+  ] satisfies { value: string; label: string }[],
+  /** Επόμενοι στόχοι της ομάδας (λίστα με τα πορτοκαλί εικονίδια). */
   pillars: [
-    { icon: Target, title: "Αποστολή", text: "Προώθηση της έρευνας στα αεροπορικά συστήματα." },
     {
-      icon: Telescope,
-      title: "Όραμα",
-      text: "Περισσότερες εφαρμογές που αξιοποιούν συστήματα UAV.",
+      icon: Plane,
+      title: "BMFA Payload Challenge 2027",
+      text: "Με νέο αεροσκάφος: το HERMES IX.",
+    },
+    {
+      icon: Cpu,
+      title: "IMAV Contest & Conference",
+      text: "Με το αυτόνομο quadcopter.",
     },
     {
       icon: Users,
-      title: "Στόχος",
-      text: "Διαμορφώνουμε την επόμενη γενιά μηχανικών αεροδιαστημικής.",
+      title: "Marketing Event",
+      text: "Παρουσιάζουμε την ομάδα και τα project μας σε χορηγούς και συνεργάτες.",
     },
   ] satisfies { icon: LucideIcon; title: string; text: string }[],
   image: teamImg,
   imageAlt: "Η ομάδα στο Air Cargo Challenge",
   international: {
-    icon: Globe,
+    /** Σήμα της EUROAVIA (χωρίς την υπογραφή «Athens» του παραρτήματος). */
+    logo: euroaviaLogo,
+    logoAlt: "EUROAVIA International",
     kicker: "EUROAVIA International",
     title: "Μέρος ενός ευρωπαϊκού δικτύου από το 1959",
     text: "Η EUROAVIA είναι η Ευρωπαϊκή Ένωση Φοιτητών Αεροδιαστημικής: ένας μη κερδοσκοπικός, εθελοντικός οργανισμός που ενώνει φοιτητές με πάθος για την αεροδιαστημική σε περισσότερα από 40 παραρτήματα σε όλη την Ευρώπη. Μέσα από διεθνή συνέδρια, workshops, ανταλλαγές και διαγωνισμούς, γεφυρώνει τα πανεπιστήμια με τη βιομηχανία και φέρνει κοντά την επόμενη γενιά μηχανικών.",
     stats: [
-      { value: "1959", label: "Ίδρυση" },
-      { value: "40+", label: "Παραρτήματα" },
+      { value: "4000+", label: "Members" },
+      { value: "60+", label: "Years" },
+      { value: "40+", label: "Affiliated Societies" },
+      { value: "16", label: "Countries" },
     ],
   },
 };
@@ -151,7 +155,7 @@ export const aboutData = {
 /* ---------- The Quad ---------- */
 export const quadData = {
   id: SECTION_IDS.quad,
-  kicker: "New in 2026 · The Quad Project",
+  kicker: "New in 2027 · The Quad Project",
   title: { before: "Ένα ", highlight: "αυτόνομο", after: " quadcopter" } satisfies HighlightedText,
   subtitle:
     "Χρησιμοποιώντας computer vision, αλγορίθμους αυτόνομης πλοήγησης και αυτόματο έλεγχο, δημιουργούμε ένα drone που ολοκληρώνει έξυπνες αποστολές χωρίς καμία παρέμβαση πιλότου.",
@@ -201,10 +205,10 @@ export const quadData = {
 /* ---------- HERMES ---------- */
 export const hermesData = {
   id: SECTION_IDS.hermes,
-  kicker: "Fixed-wing · HERMES series",
+  kicker: "Fixed-wing",
   title: { before: "Η γενιά ", highlight: "HERMES" } satisfies HighlightedText,
   subtitle:
-    "Από το 2011 σχεδιάζουμε μια οικογένεια ηλεκτρικών UAV. Το HERMES VII έφερε την 3η θέση στο New Flying Competition του Αμβούργου — η πιο περήφανη στιγμή μας.",
+    "Από το 2011 σχεδιάζουμε μια σειρά ηλεκτρικών UAV. Το HERMES VII έφερε την 3η θέση στο New Flying Competition του Αμβούργου — η πιο περήφανη στιγμή μας.",
   mainImage: nfcImg,
   mainImageAlt: "HERMES VII στο NFC Hamburg",
   award: { icon: Award, label: "3η θέση · NFC 2025" },
@@ -216,7 +220,7 @@ export const hermesData = {
     kicker: "Air Cargo Challenge",
     title: "Ο σταθερός μας στόχος",
     points: [
-      { label: "Τι είναι:", text: "Ευρωπαϊκός διαγωνισμός αεροναυπηγικής κάθε δύο χρόνια." },
+      { label: "Τι είναι:", text: "Διεθνής διαγωνισμός αεροναυπηγικής κάθε δύο χρόνια." },
       { label: "Η αποστολή:", text: "Μέγιστο ωφέλιμο φορτίο σε συγκεκριμένη διαδρομή." },
       { label: "Η εφαρμογή:", text: "Μεταφορά ιατρικού υλικού έκτακτης ανάγκης με ηλεκτρικό UAV." },
     ],
@@ -246,8 +250,7 @@ export const historyData = {
 /* ---------- News ---------- */
 export const newsData = {
   id: SECTION_IDS.news,
-  kicker: "Latest news",
-  title: "Τα νέα μας",
+  title: { before: "Τα ", highlight: "νέα", after: " μας" } satisfies HighlightedText,
   items: [
     {
       img: nfcImg,
@@ -286,26 +289,6 @@ export const newsData = {
       title: "Προς το BMFA Payload Challenge και το IMAV 2027",
     },
   ],
-};
-
-/* ---------- Future goals ---------- */
-export const futureData = {
-  kicker: "Next destination · 2026–27",
-  title: "Επόμενοι στόχοι",
-  goals: [
-    {
-      icon: Navigation,
-      theme: "thrust",
-      title: "BMFA Payload Challenge 2027",
-      text: { before: "Με νέο αεροσκάφος: το ", highlight: "HERMES IX", after: "." },
-    },
-    {
-      icon: Cpu,
-      theme: "plasma",
-      title: "IMAV Contest & Conference",
-      text: { before: "Με το ", highlight: "αυτόνομο quadcopter", after: "." },
-    },
-  ] satisfies { icon: LucideIcon; theme: Theme; title: string; text: HighlightedText }[],
 };
 
 /* ---------- Sponsors ---------- */

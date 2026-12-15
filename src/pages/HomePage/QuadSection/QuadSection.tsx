@@ -59,14 +59,15 @@ export function QuadSection() {
           {quadData.steps.map((step) => (
             <div
               key={step.number}
-              className="reveal relative overflow-hidden rounded-2xl border border-border p-6"
+              className="reveal quad-step group relative overflow-hidden rounded-2xl border border-border p-6 transition-colors hover:border-accent/60"
             >
-              <span className="absolute -right-2 -top-6 font-display text-8xl font-extrabold text-foreground/5">
+              {/* Ένας μόνο αριθμός: μεγάλος, με περίγραμμα, στο φόντο της κάρτας */}
+              <span aria-hidden="true" className="quad-step-num font-display">
                 {step.number}
               </span>
-              <p className="label-mono text-accent">{step.number}</p>
-              <h3 className="mt-2 text-xl font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{step.text}</p>
+              <span className="relative block h-0.5 w-10 rounded-full bg-plasma-gradient transition-all duration-500 group-hover:w-16" />
+              <h3 className="relative mt-4 pr-20 text-xl font-semibold">{step.title}</h3>
+              <p className="relative mt-2 pr-6 text-sm text-muted-foreground">{step.text}</p>
             </div>
           ))}
         </div>

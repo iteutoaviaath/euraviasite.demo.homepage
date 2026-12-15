@@ -148,26 +148,19 @@
   flex-shrink: 0;
 }
 
-.ea-top-brand-text {
-  display: flex;
-  flex-direction: column;
+/* Λογότυπο EUROAVIA Athens χωρίς τα κείμενα δίπλα: μεγαλύτερο για να "γεμίζει" τη θέση τους */
+.ea-top-brand-mark {
+  display: block;
+  height: 60px;
+  width: auto;
+  aspect-ratio: 1529 / 1060;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.18));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
-.ea-top-brand-title {
-  font-size: 1.2rem;
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
-  color: #ffffff;
-}
-
-.ea-top-brand-sub {
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1.25;
-  color: #ffffff;
-  max-width: 215px;
+.ea-top-brand:hover .ea-top-brand-mark {
+  transform: translateX(3px);
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.35));
 }
 
 .ea-top-nav {
@@ -435,12 +428,8 @@
   }
 }
 
-@media (max-width: 480px) {
-  .ea-top-brand-sub {
-    display: none;
-  }
-
-  .ea-top-brand-title {
-    font-size: 1.05rem;
+@media (max-width: 960px) {
+  .ea-top-brand-mark {
+    height: 48px;
   }
 }

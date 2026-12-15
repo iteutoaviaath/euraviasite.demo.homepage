@@ -5,7 +5,6 @@ import { aboutData } from "@/data/homeData";
 
 export function AboutSection() {
   const { international } = aboutData;
-  const IntlIcon = international.icon;
 
   return (
     <section id={aboutData.id} className="px-5 py-16 md:py-28">
@@ -16,6 +15,17 @@ export function AboutSection() {
             title={aboutData.title}
             subtitle={aboutData.subtitle}
           />
+          {/* Στοιχεία παραρτήματος — ίδιο στυλ με τις κάρτες της EUROAVIA International */}
+          <div className="reveal mb-8 grid grid-cols-3 gap-3 text-center">
+            {aboutData.facts.map((fact) => (
+              <div key={fact.label} className="rounded-2xl border border-border px-2 py-4 sm:p-4">
+                <p className="font-display text-lg font-extrabold text-gradient sm:text-2xl">
+                  {fact.value}
+                </p>
+                <p className="label-mono mt-1 text-[0.6rem] text-muted-foreground">{fact.label}</p>
+              </div>
+            ))}
+          </div>
           <div className="space-y-4">
             {aboutData.pillars.map(({ icon: Icon, title, text }) => (
               <div key={title} className="reveal flex items-start gap-4">
@@ -45,16 +55,22 @@ export function AboutSection() {
       <div className="reveal glass relative mx-auto mt-12 max-w-6xl overflow-hidden rounded-3xl p-6 md:mt-20 md:p-10">
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-plasma-gradient opacity-15 blur-3xl" />
         <div className="relative grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
-          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-plasma-gradient text-accent-foreground">
-            <IntlIcon className="h-8 w-8" />
-          </div>
+          <img
+            loading="lazy"
+            decoding="async"
+            src={international.logo}
+            alt={international.logoAlt}
+            width={1166}
+            height={589}
+            className="h-12 w-auto md:h-16"
+          />
           <div>
             <p className="label-mono text-accent">{international.kicker}</p>
             <h3 className="mt-2 text-xl font-semibold md:text-2xl">{international.title}</h3>
             <p className="mt-3 text-muted-foreground">{international.text}</p>
           </div>
         </div>
-        <div className="relative mt-8 grid grid-cols-2 gap-3 text-center">
+        <div className="relative mt-8 grid grid-cols-2 gap-3 text-center md:grid-cols-4">
           {international.stats.map((stat) => (
             <div key={stat.label} className="rounded-2xl border border-border p-4">
               <p className="font-display text-2xl font-extrabold text-gradient">{stat.value}</p>

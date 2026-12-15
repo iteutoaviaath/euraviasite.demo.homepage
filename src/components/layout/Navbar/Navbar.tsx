@@ -190,12 +190,13 @@ export function Navbar({ lang = "en", onToggleLang, islandItems = NAV_ITEMS }: N
         {/* 1. ΦΑΡΔΙΑ ΜΠΑΡΑ (σβήνει στο πρώτο μισό της μετάβασης) */}
         <div className="ea-nav-layer ea-nav-layer--top" inert={isIsland}>
           <div className="ea-top-header-inner ea-nav-top-inner">
-            <a href={`/#${SECTION_IDS.top}`} className="ea-top-brand">
-              <EuroaviaLogo width={64} height={44} fill="#FFFFFF" />
-              <div className="ea-top-brand-text">
-                <span className="ea-top-brand-title">{navbarText.brandTitle}</span>
-                <span className="ea-top-brand-sub">{navbarText.brandSubtitle}</span>
-              </div>
+            {/* Μόνο το λογότυπο (σύμβολο + ATHENS), χωρίς τα κείμενα δίπλα· το όνομα μένει για screen readers */}
+            <a
+              href={`/#${SECTION_IDS.top}`}
+              className="ea-top-brand"
+              aria-label={navbarText.brandTitle}
+            >
+              <EuroaviaLogo className="ea-top-brand-mark" fill="#FFFFFF" aria-hidden="true" />
             </a>
 
             <nav className="ea-top-nav" aria-label={navbarText.primaryNavLabel}>

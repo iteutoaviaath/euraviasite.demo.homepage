@@ -4,7 +4,6 @@ import { Navbar } from "@/components/layout/Navbar/Navbar";
 import { useReveal } from "@/hooks/useReveal";
 
 import { AboutSection } from "./AboutSection/AboutSection";
-import { FutureSection } from "./FutureSection/FutureSection";
 import { HermesSection } from "./HermesSection/HermesSection";
 import { HeroSection } from "./HeroSection/HeroSection";
 import { NewsSection } from "./NewsSection/NewsSection";
@@ -28,7 +27,6 @@ export function HomePage() {
         <AboutSection />
         <QuadSection />
         <HermesSection />
-        <FutureSection />
         <StatsSection />
         <NewsSection />
         <SponsorsMarquee />

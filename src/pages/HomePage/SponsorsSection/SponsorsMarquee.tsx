@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import { SPONSORS, sponsorsMarqueeText, type Sponsor } from "@/data/homeData";
 
 // Στυλ: SponsorsMarquee.css (φορτώνεται από styles/global.css)
@@ -34,7 +34,8 @@ function SponsorRow({ items, direction = "left" }: SponsorRowProps) {
             const content = sponsor.logo ? (
               <img
                 src={sponsor.logo}
-                alt={href ? "" : sponsor.name}
+                // Το όνομα του χορηγού ως alt (για SEO)· στα links το aria-label έχει ήδη προτεραιότητα για screen readers
+                alt={sponsor.name}
                 className={`sponsor-logo ${sponsor.isJpg ? "sponsor-logo--jpg" : ""}`}
                 loading="lazy"
                 draggable={false}

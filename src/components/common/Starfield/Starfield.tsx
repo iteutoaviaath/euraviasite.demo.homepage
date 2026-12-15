@@ -1,6 +1,11 @@
 import { useEffect, useRef } from "react";
 
-/** Full-screen warp starfield. Speed rises with scroll velocity; mouse steers the vanishing point. */
+/**
+ * Full-screen warp starfield. Speed rises with scroll velocity; mouse steers the vanishing point.
+ *
+ * Απόδοση: αν η σελίδα έχει στοιχείο με `data-starfield-cover` (π.χ. το αδιαφανές hero της αρχικής),
+ * όσο αυτό καλύπτει ΟΛΗ την οθόνη τα αστέρια δεν ζωγραφίζονται — δεν φαίνονται ούτως ή άλλως.
+ */
 export function Starfield() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -21,12 +26,34 @@ export function Starfield() {
       lastY = window.scrollY;
     const mouse = { x: 0, y: 0, cx: 0, cy: 0 };
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Χρώματα χωρίς διαφάνεια· η διαφάνεια κάθε αστεριού μπαίνει με globalAlpha
+    // (ίδιο αποτέλεσμα, χωρίς να φτιάχνεται και να διαβάζεται νέο χρώμα-κείμενο ανά αστέρι).
+    const ORANGE = "rgb(255,170,90)",
+      CYAN = "rgb(120,220,255)",
+      WHITE = "rgb(230,238,255)";
+
+    // Περιοχή (σε px σελίδας) όπου ένα αδιαφανές στοιχείο κρύβει όλο το starfield.
+    // Μετριέται μόνο σε resize, ώστε ο έλεγχος ανά frame να είναι μια απλή σύγκριση με το scrollY.
+    const cover = document.querySelector<HTMLElement>("[data-starfield-cover]");
+    let coverTop = 0,
+      coverBottom = -1;
+    const measureCover = () => {
+      if (!cover) return;
+      const r = cover.getBoundingClientRect();
+      coverTop = r.top + scrollY;
+      coverBottom = r.bottom + scrollY;
+    };
+    const isCovered = () => coverTop <= scrollY && coverBottom >= scrollY + innerHeight;
+    const coverObserver = cover ? new ResizeObserver(measureCover) : null;
+    if (cover) coverObserver?.observe(cover);
+
     const resize = () => {
       const d = Math.min(window.devicePixelRatio, 2);
       w = c.width = innerWidth * d;
       h = c.height = innerHeight * d;
       c.style.width = innerWidth + "px";
       c.style.height = innerHeight + "px";
+      measureCover();
     };
     const onScroll = () => {
       const dy = Math.abs(scrollY - lastY);
@@ -46,6 +73,7 @@ export function Starfield() {
       target += (0.0018 - target) * 0.04;
       mouse.cx += (mouse.x - mouse.cx) * 0.05;
       mouse.cy += (mouse.y - mouse.cy) * 0.05;
+      ctx.globalAlpha = 1;
       ctx.fillStyle = "rgba(8,12,28,0.35)";
       ctx.fillRect(0, 0, w, h);
       const cx = w / 2 - mouse.cx * w,
@@ -67,12 +95,8 @@ export function Starfield() {
           py = cy + (s.y / s.pz) * f;
         if (sx < 0 || sx > w || sy < 0 || sy > h) continue;
         const a = 1 - s.z;
-        ctx.strokeStyle =
-          s.x > 0.6
-            ? `rgba(255,170,90,${a})`
-            : s.y > 0.7
-              ? `rgba(120,220,255,${a})`
-              : `rgba(230,238,255,${a})`;
+        ctx.globalAlpha = a;
+        ctx.strokeStyle = s.x > 0.6 ? ORANGE : s.y > 0.7 ? CYAN : WHITE;
         ctx.lineWidth = a * 2.4;
         ctx.beginPath();
         ctx.moveTo(px, py);
@@ -81,7 +105,7 @@ export function Starfield() {
       }
     };
     const tick = () => {
-      draw();
+      if (!isCovered()) draw();
       raf = requestAnimationFrame(tick);
     };
     // "Reduce Motion": τα αστέρια δεν κινούνται, οπότε ζωγραφίζουμε μία φορά την τελική
@@ -97,6 +121,7 @@ export function Starfield() {
     }
     return () => {
       cancelAnimationFrame(raf);
+      coverObserver?.disconnect();
       removeEventListener("resize", resize);
       removeEventListener("resize", drawStatic);
       removeEventListener("scroll", onScroll);

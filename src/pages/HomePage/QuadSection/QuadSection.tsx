@@ -24,7 +24,10 @@ export function QuadSection() {
               className="h-full h-72 w-full object-cover md:h-full md:min-h-[420px]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-void/80 to-transparent" />
-            <div className="quad-scan-line absolute inset-x-0 h-px bg-accent shadow-[0_0_20px_2px] shadow-accent" />
+            {/* Το πλαίσιο έχει το ύψος της φωτό και κινείται με transform· η γραμμή είναι στην κορυφή του */}
+            <div className="quad-scan-line pointer-events-none absolute inset-0">
+              <div className="absolute inset-x-0 top-0 h-px bg-accent shadow-[0_0_20px_2px] shadow-accent" />
+            </div>
             <div className="absolute left-4 top-4 label-mono glass rounded-md px-2 py-1 text-accent">
               {quadData.recLabel}
             </div>

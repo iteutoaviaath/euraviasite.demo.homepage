@@ -47,7 +47,7 @@ export function Footer({ lang = "en" }: FooterProps) {
 
           {/* 2. COLUMN 1: NAVIGATION */}
           <div className="ea-footer-col">
-            <h4 className="ea-footer-heading">{navigation.title[lang]}</h4>
+            <h2 className="ea-footer-heading">{navigation.title[lang]}</h2>
             <ul className="ea-footer-list">
               {navigation.links.map((link) => (
                 <FooterLinkItem key={link.href} link={link} lang={lang} />
@@ -57,7 +57,7 @@ export function Footer({ lang = "en" }: FooterProps) {
 
           {/* 3. COLUMN 2: ORGANIZATION */}
           <div className="ea-footer-col">
-            <h4 className="ea-footer-heading">{organization.title[lang]}</h4>
+            <h2 className="ea-footer-heading">{organization.title[lang]}</h2>
             <ul className="ea-footer-list">
               {organization.links.map((link) => (
                 <FooterLinkItem key={link.href} link={link} lang={lang} />
@@ -68,7 +68,7 @@ export function Footer({ lang = "en" }: FooterProps) {
           {/* 4. COLUMN 3: LOCATION & CONTACT (πάνω) + QUICK LINKS (κάτω, όπως OUR NETWORK + NEWS) */}
           <div className="ea-footer-col ea-footer-col-stack">
             <div>
-              <h4 className="ea-footer-heading">{contact.title[lang]}</h4>
+              <h2 className="ea-footer-heading">{contact.title[lang]}</h2>
               <ul className="ea-footer-list">
                 <li>
                   <MapPin className="w-4 h-4 shrink-0 text-white" />
@@ -84,7 +84,7 @@ export function Footer({ lang = "en" }: FooterProps) {
             </div>
 
             <div className="ea-footer-substack">
-              <h4 className="ea-footer-heading">{community.title[lang]}</h4>
+              <h2 className="ea-footer-heading">{community.title[lang]}</h2>
               <ul className="ea-footer-list">
                 {community.links.map((link) => (
                   <FooterLinkItem key={link.href} link={link} lang={lang} />

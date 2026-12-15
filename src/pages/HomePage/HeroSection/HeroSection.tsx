@@ -20,9 +20,15 @@ export function HeroSection() {
         <h2 className="max-w-4xl text-[2.4rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl">
           <Highlight text={heroData.title} className="text-gradient" />
         </h2>
-        <p className="mt-4 max-w-xl text-base text-muted-foreground md:mt-6 md:text-lg">
-          {heroData.subtitle}
-        </p>
+        <div className="mt-5 flex max-w-2xl gap-4 md:mt-8">
+          <span aria-hidden className="w-1 shrink-0 rounded-full bg-thrust-gradient" />
+          <div>
+            <p className="text-lg font-bold leading-snug text-foreground md:text-2xl">
+              {heroData.organization}
+            </p>
+            <p className="mt-2 text-base text-muted-foreground md:text-lg">{heroData.subtitle}</p>
+          </div>
+        </div>
 
         <div
           id={heroData.projectsId}
@@ -45,6 +51,7 @@ export function HeroSection() {
                   decoding="async"
                   src={craft.img}
                   alt={craft.name}
+                  style={craft.imgPosition ? { objectPosition: craft.imgPosition } : undefined}
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.5s] group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent" />
@@ -54,10 +61,7 @@ export function HeroSection() {
                   </span>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-5 md:p-8">
-                  <p className={`label-mono ${t.text}`}>
-                    0{i + 1} / {heroData.projectLabel}
-                  </p>
-                  <h2 className="mt-1 text-2xl font-extrabold sm:text-5xl">{craft.name}</h2>
+                  <h2 className="text-2xl font-extrabold sm:text-5xl">{craft.name}</h2>
                   <p className="mt-1 text-sm font-semibold md:hidden">{craft.stat}</p>
                   <div
                     className={`mt-4 hidden overflow-hidden transition-all duration-700 md:block ${isActive ? "max-h-40 opacity-100" : "max-h-0 opacity-0"}`}

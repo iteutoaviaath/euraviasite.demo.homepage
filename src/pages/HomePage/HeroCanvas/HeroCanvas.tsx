@@ -117,6 +117,8 @@ export function HeroCanvas() {
     <section
       ref={sectionRef}
       id={heroCanvasData.id}
+      // Αδιαφανές και σε όλη την οθόνη → το Starfield δεν ζωγραφίζει όσο το καλύπτει πλήρως
+      data-starfield-cover
       className="relative h-screen w-full overflow-hidden bg-[#040b18]"
     >
       {/* Background Media: Video ή καθαρό Fallback Image */}
@@ -130,6 +132,8 @@ export function HeroCanvas() {
         <video
           ref={videoRef}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          // Διακοσμητικό βίντεο χωρίς ήχο → κρυφό από screen readers (δεν χρειάζεται υπότιτλους)
+          aria-hidden="true"
           poster={heroCanvasData.poster}
           autoPlay
           muted

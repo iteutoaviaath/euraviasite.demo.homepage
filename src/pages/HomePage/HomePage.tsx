@@ -21,15 +21,18 @@ export function HomePage() {
     <div className="relative overflow-x-hidden">
       <Starfield />
       <Navbar />
-      <HeroCanvas />
-      <HeroSection />
-      <AboutSection />
-      <QuadSection />
-      <HermesSection />
-      <FutureSection />
-      <StatsSection />
-      <NewsSection />
-      <SponsorsMarquee />
+      {/* <main>: το κύριο περιεχόμενο (για screen readers) — δεν αλλάζει τίποτα οπτικά */}
+      <main>
+        <HeroCanvas />
+        <HeroSection />
+        <AboutSection />
+        <QuadSection />
+        <HermesSection />
+        <FutureSection />
+        <StatsSection />
+        <NewsSection />
+        <SponsorsMarquee />
+      </main>
       <Footer />
     </div>
   );

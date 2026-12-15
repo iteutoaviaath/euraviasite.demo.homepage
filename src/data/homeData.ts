@@ -16,12 +16,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import hermesFlight from "@/assets/img/hermes_vii_flight.jpg";
+import hermes8Img from "@/assets/img/hermes_8.webp";
 import hermesGlider from "@/assets/img/hermes_glider.jpg";
 import quadImg from "@/assets/img/quad_dusk.jpg";
-import teamImg from "@/assets/img/team_acc.jpg";
+import teamImg from "@/assets/img/team_acc.webp";
 import nfcImg from "@/assets/img/nfc_hamburg.jpg";
-import workshopImg from "@/assets/img/workshop.jpg";
+import workshopImg from "@/assets/img/workshop.webp";
 import rocketsImg from "@/assets/img/events_rockets.jpg";
 import conferenceImg from "@/assets/img/conference.jpg";
 import Aegean_Airlines2020 from "@/assets/img/Aegean_Airlines2020.png";
@@ -34,7 +34,7 @@ import cnc_training from "@/assets/img/cnc_training.png";
 import airbus from "@/assets/img/AIRBUS.png";
 import heroVideo from "@/assets/img/team-hero.mp4";
 import heroVideoWebM from "@/assets/img/team-hero.webm";
-import heroPoster from "@/assets/img/hero-poster.jpg";
+import heroPoster from "@/assets/img/hero-poster.webp";
 
 import { SECTION_IDS } from "./siteData";
 
@@ -70,15 +70,16 @@ export const heroData = {
   projectsId: SECTION_IDS.projects,
   kicker: "Mission control · Season 2026",
   title: { before: "We design ", highlight: "anything that flies" } satisfies HighlightedText,
-  subtitle:
-    "Η ομάδα αεροδιαστημικής του ΕΜΠ. Σχεδιάζουμε, κατασκευάζουμε και πετάμε UAV σε διεθνείς διαγωνισμούς από το 2006.",
-  projectLabel: "Current project",
+  organization: "Σύλλογος Αεροδιαστημικής του Εθνικού Μετσόβιου Πολυτεχνείου",
+  subtitle: "Σχεδιάζουμε, κατασκευάζουμε και πετάμε μη επανδρωμένα αεροσκάφη (UAV).",
   crafts: [
     {
-      name: "HERMES VII",
+      name: "HERMES VIII",
       tag: "Fixed-wing UAV",
-      stat: "3η θέση · NFC Hamburg 2025",
-      img: hermesFlight,
+      stat: "Air Cargo Challenge 2026",
+      img: hermes8Img,
+      // Το αεροπλάνο είναι στο κάτω μέρος της φωτό → εστίαση χαμηλά, ώστε να φαίνεται σε μεγάλα παράθυρα
+      imgPosition: "50% 100%",
       desc: "Ηλεκτρικό μη επανδρωμένο αεροσκάφος υψηλής απόδοσης, σχεδιασμένο για μέγιστο ωφέλιμο φορτίο.",
       targetId: SECTION_IDS.hermes,
       theme: "thrust",
@@ -97,6 +98,8 @@ export const heroData = {
     tag: string;
     stat: string;
     img: string;
+    /** Ποιο σημείο της φωτό μένει ορατό όταν κόβεται (CSS object-position). Default: κέντρο. */
+    imgPosition?: string;
     desc: string;
     targetId: string;
     theme: Theme;

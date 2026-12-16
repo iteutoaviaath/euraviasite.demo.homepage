@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SponsorsRouteImport } from './routes/sponsors'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as ProjectsHermesRouteImport } from './routes/projects/hermes'
 import { Route as ProjectsQuadRouteImport } from './routes/projects/quad'
@@ -17,6 +18,11 @@ import { Route as ProjectsQuadRouteImport } from './routes/projects/quad'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorsRoute = SponsorsRouteImport.update({
+  id: '/sponsors',
+  path: '/sponsors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
@@ -37,12 +43,14 @@ const ProjectsQuadRoute = ProjectsQuadRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/sponsors': typeof SponsorsRoute
   '/projects/hermes': typeof ProjectsHermesRoute
   '/projects/quad': typeof ProjectsQuadRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/sponsors': typeof SponsorsRoute
   '/projects/hermes': typeof ProjectsHermesRoute
   '/projects/quad': typeof ProjectsQuadRoute
   '/projects': typeof ProjectsIndexRoute
@@ -50,20 +58,29 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/sponsors': typeof SponsorsRoute
   '/projects/hermes': typeof ProjectsHermesRoute
   '/projects/quad': typeof ProjectsQuadRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/projects/hermes' | '/projects/quad' | '/projects/'
+  fullPaths:
+    '/' | '/sponsors' | '/projects/hermes' | '/projects/quad' | '/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/projects/hermes' | '/projects/quad' | '/projects'
-  id: '__root__' | '/' | '/projects/hermes' | '/projects/quad' | '/projects/'
+  to: '/' | '/sponsors' | '/projects/hermes' | '/projects/quad' | '/projects'
+  id:
+    | '__root__'
+    | '/'
+    | '/sponsors'
+    | '/projects/hermes'
+    | '/projects/quad'
+    | '/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SponsorsRoute: typeof SponsorsRoute
   ProjectsHermesRoute: typeof ProjectsHermesRoute
   ProjectsQuadRoute: typeof ProjectsQuadRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
@@ -76,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsors': {
+      id: '/sponsors'
+      path: '/sponsors'
+      fullPath: '/sponsors'
+      preLoaderRoute: typeof SponsorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/': {
@@ -104,6 +128,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SponsorsRoute: SponsorsRoute,
   ProjectsHermesRoute: ProjectsHermesRoute,
   ProjectsQuadRoute: ProjectsQuadRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,

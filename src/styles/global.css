@@ -34,6 +34,10 @@
 @import "../pages/ProjectsPage/HermesPage/SceneCanvas/SceneCanvas.css";
 @import "../pages/ProjectsPage/QuadPage/QuadPage.css";
 @import "../pages/ProjectsPage/QuadPage/SensorPanel/SensorPanel.css";
+@import "../pages/SponsorsPage/SponsorsPage.css";
+@import "../pages/SponsorsPage/SponsorsIntro/SponsorsIntro.css";
+@import "../pages/SponsorsPage/SponsorTiers/SponsorTiers.css";
+@import "../pages/SponsorsPage/BecomeSponsor/BecomeSponsor.css";
 
 
 /* Το Tailwind σαρώνει όλο το src/ για classes */

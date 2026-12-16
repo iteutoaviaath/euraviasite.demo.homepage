@@ -12,7 +12,6 @@ import {
   Mail,
   Newspaper,
   Rocket,
-  Users,
   Youtube,
   type LucideIcon,
 } from "lucide-react";
@@ -68,22 +67,10 @@ export const NAV_ITEMS: NavItem[] = [
     icon: Home,
   },
   {
-    id: SECTION_IDS.news,
-    label: { en: "NEWS", gr: "ΝΕΑ" },
-    href: `#${SECTION_IDS.news}`,
-    icon: Newspaper,
-  },
-  {
     id: SECTION_IDS.about,
-    label: { en: "ABOUT US", gr: "ΣΧΕΤΙΚΑ" },
+    label: { en: "ABOUT", gr: "ΣΧΕΤΙΚΑ" },
     href: `#${SECTION_IDS.about}`,
     icon: Info,
-  },
-  {
-    id: SECTION_IDS.sponsors,
-    label: { en: "SPONSORS", gr: "ΧΟΡΗΓΟΙ" },
-    href: `#${SECTION_IDS.sponsors}`,
-    icon: Award,
   },
   {
     id: SECTION_IDS.projects,
@@ -92,10 +79,17 @@ export const NAV_ITEMS: NavItem[] = [
     icon: Rocket,
   },
   {
-    id: SECTION_IDS.crew,
-    label: { en: "CREW", gr: "ΟΜΑΔΑ" },
-    href: `#${SECTION_IDS.crew}`,
-    icon: Users,
+    id: SECTION_IDS.news,
+    label: { en: "NEWS", gr: "ΝΕΑ" },
+    href: `#${SECTION_IDS.news}`,
+    icon: Newspaper,
+  },
+  {
+    id: SECTION_IDS.sponsors,
+    label: { en: "SPONSORS", gr: "ΧΟΡΗΓΟΙ" },
+    // Οδηγεί στη σελίδα /sponsors (όχι στο section χορηγών της αρχικής)
+    href: "/sponsors",
+    icon: Award,
   },
   {
     id: SECTION_IDS.contact,
@@ -148,12 +142,17 @@ export const footerData = {
     title: { en: "NAVIGATION", gr: "ΠΛΟΗΓΗΣΗ" },
     links: [
       { label: { en: "Home", gr: "Αρχική" }, href: `/#${SECTION_IDS.top}` },
-      { label: { en: "News", gr: "Νέα" }, href: `/#${SECTION_IDS.news}` },
-      { label: { en: "About Us", gr: "Σχετικά" }, href: `/#${SECTION_IDS.about}` },
+      { label: { en: "About", gr: "Σχετικά" }, href: `/#${SECTION_IDS.about}` },
       { label: { en: "Projects", gr: "Έργα" }, href: "/projects" },
-      { label: { en: "The Ground Crew", gr: "Ομάδα" }, href: `/#${SECTION_IDS.crew}` },
-      { label: { en: "Sponsors", gr: "Χορηγοί" }, href: `/#${SECTION_IDS.sponsors}` },
+      { label: { en: "News", gr: "Νέα" }, href: `/#${SECTION_IDS.news}` },
+      { label: { en: "Sponsors", gr: "Χορηγοί" }, href: "/sponsors" },
     ] satisfies FooterLink[],
+  },
+
+  /** Μικρό κουμπί "Γίνε χορηγός" κάτω από το logo → φόρμα της σελίδας /sponsors. */
+  sponsorCta: {
+    label: { en: "Become a Sponsor", gr: "Γίνε χορηγός" },
+    href: "/sponsors#become-a-sponsor",
   },
 
   organization: {
@@ -170,7 +169,7 @@ export const footerData = {
     ] satisfies FooterLink[],
   },
 
-    contact: {
+  contact: {
     title: { en: "LOCATION & CONTACT", gr: "ΤΟΠΟΘΕΣΙΑ & ΕΠΙΚΟΙΝΩΝΙΑ" },
     location: "Athens, Greece",
     /** Πού οδηγεί το κλικ στην τοποθεσία: κτίριο ΑΝΥΜ, Πολυτεχνειούπολη Ζωγράφου (Google Maps). */

@@ -1,0 +1,332 @@
+/* SponsorsIntro — τίτλος της σελίδας /sponsors + "χάρτης καμπίνας" (αεροπλάνο από πάνω). */
+
+.sponsors-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Κενό από πάνω ώστε να μην κρύβεται ο τίτλος κάτω από το header */
+  padding: 8rem 1.25rem 3rem;
+}
+
+/* Απαλή λάμψη πίσω από τον τίτλο */
+.sponsors-intro__glow {
+  position: absolute;
+  inset: -20% -10% auto;
+  z-index: -1;
+  height: 80%;
+  background:
+    radial-gradient(
+      40% 60% at 20% 30%,
+      color-mix(in oklab, var(--plasma) 18%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      35% 50% at 85% 20%,
+      color-mix(in oklab, var(--thrust) 14%, transparent),
+      transparent 70%
+    );
+  pointer-events: none;
+}
+
+.sponsors-intro__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.sponsors-intro__title {
+  margin-top: 0.75rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  padding-bottom: 0.15em;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sponsors-intro__text {
+  margin-top: 1rem;
+  max-width: 38rem;
+  color: var(--muted-foreground);
+}
+
+.sponsors-intro__cta {
+  display: inline-flex;
+  margin-top: 1.75rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  background: var(--gradient-thrust);
+  color: var(--primary-foreground);
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-glow-thrust);
+  transition: transform 0.2s ease;
+}
+
+.sponsors-intro__cta:hover {
+  transform: translateY(-2px);
+}
+
+.sponsors-intro__cta:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .sponsors-intro__title {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sponsors-intro {
+    padding-top: 10rem;
+    padding-bottom: 4rem;
+  }
+
+  .sponsors-intro__text {
+    font-size: 1.125rem;
+  }
+}
+
+/* ---------- Χάρτης καμπίνας ---------- */
+
+.cabin-map {
+  margin-top: 3.5rem;
+  /* Το island δεν πρέπει να κρύβει την κορυφή του χάρτη όταν πηγαίνεις εδώ από το μενού */
+  scroll-margin-top: 6rem;
+}
+
+.cabin-map__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+}
+
+.cabin-map__hint {
+  font-size: 0.85rem;
+}
+
+.cabin-map__scroll {
+  overflow-x: auto;
+  /* Χώρος για τα φτερά που βγαίνουν έξω από την άτρακτο */
+  padding: 0.5rem 0 1rem;
+  scrollbar-width: thin;
+}
+
+.cabin-map__stage {
+  position: relative;
+  min-width: 760px;
+}
+
+/* Η "τροχιά" του Stratosphere: λωρίδα πάνω από το αεροπλάνο */
+.cabin-map__orbit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 8% 2.75rem 12%;
+  padding: 0.85rem 1.25rem;
+  border: 1px dashed color-mix(in oklab, var(--tier) 60%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--tier) 8%, transparent);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Η γραμμή που "κρέμεται" από την τροχιά προς το αεροπλάνο */
+.cabin-map__orbit::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 2.75rem;
+  border-left: 1px dashed color-mix(in oklab, var(--tier) 45%, transparent);
+}
+
+.cabin-map__orbit .cabin-map__seats {
+  margin-left: auto;
+}
+
+/* Το αεροπλάνο */
+.cabin-map__plane {
+  position: relative;
+  /* Χώρος πάνω/κάτω για τα φτερά */
+  padding: 4.5rem 0;
+}
+
+.cabin-map__wing,
+.cabin-map__stab {
+  position: absolute;
+  z-index: 0;
+  background: linear-gradient(to right, oklch(0.26 0.04 258), oklch(0.2 0.04 260));
+  border: 1px solid var(--border);
+}
+
+/* Κύρια φτερά: τραπέζια στη μέση της ατράκτου, με κλίση προς τα πίσω */
+.cabin-map__wing {
+  left: 36%;
+  width: 22%;
+  height: 4.75rem;
+}
+
+.cabin-map__wing--top {
+  top: 0.25rem;
+  clip-path: polygon(0 100%, 55% 0, 75% 0, 100% 100%);
+}
+
+.cabin-map__wing--bottom {
+  bottom: 0.25rem;
+  clip-path: polygon(0 0, 100% 0, 75% 100%, 55% 100%);
+}
+
+/* Οριζόντια σταθερωτικά στην ουρά */
+.cabin-map__stab {
+  left: 87%;
+  width: 9%;
+  height: 3rem;
+}
+
+.cabin-map__stab--top {
+  top: 1.75rem;
+  clip-path: polygon(0 100%, 55% 0, 80% 0, 100% 100%);
+}
+
+.cabin-map__stab--bottom {
+  bottom: 1.75rem;
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 55% 100%);
+}
+
+.cabin-map__fuselage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  height: 8.5rem;
+}
+
+/* Η μύτη: στρογγυλεμένη αριστερά, με το πιλοτήριο */
+.cabin-map__nose {
+  position: relative;
+  flex: 0 0 7.5rem;
+  border-radius: 100% 0 0 100% / 50% 0 0 50%;
+  background: linear-gradient(to right, oklch(0.3 0.04 258), oklch(0.24 0.04 258));
+  border: 1px solid var(--border);
+  border-right: none;
+}
+
+.cabin-map__cockpit {
+  position: absolute;
+  top: 50%;
+  left: 1.6rem;
+  width: 2.5rem;
+  height: 3.25rem;
+  transform: translateY(-50%);
+  border-radius: 100% 20% 20% 100% / 50% 30% 30% 50%;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--plasma) 55%, transparent),
+    transparent
+  );
+  border: 1px solid color-mix(in oklab, var(--plasma) 40%, transparent);
+}
+
+/* Η ουρά: στενεύει προς τα δεξιά */
+.cabin-map__tail {
+  flex: 0 0 6.5rem;
+  clip-path: polygon(0 0, 100% 35%, 100% 65%, 0 100%);
+  background: linear-gradient(to right, oklch(0.24 0.04 258), oklch(0.2 0.04 260));
+}
+
+/* Μία ζώνη της καμπίνας */
+.cabin-map__zone {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0 0.9rem;
+  background: linear-gradient(to bottom, oklch(0.24 0.04 258), oklch(0.21 0.04 260));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  /* Το "διαχωριστικό" ανάμεσα στις ζώνες */
+  border-left: 1px dashed oklch(1 0 0 / 0.14);
+  transition: background 0.25s ease;
+}
+
+/* Χρωματιστή λωρίδα της ζώνης (σαν το χαλί της καμπίνας) */
+.cabin-map__zone::before {
+  content: "";
+  position: absolute;
+  inset: auto 0.9rem 0.55rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--tier);
+  opacity: 0.7;
+}
+
+.cabin-map__zone:hover,
+.cabin-map__zone:focus-visible {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--tier) 22%, oklch(0.24 0.04 258)),
+    oklch(0.21 0.04 260)
+  );
+}
+
+.cabin-map__orbit:hover,
+.cabin-map__orbit:focus-visible {
+  background: color-mix(in oklab, var(--tier) 16%, transparent);
+  box-shadow: 0 0 40px -12px var(--tier);
+}
+
+.cabin-map__zone:focus-visible,
+.cabin-map__orbit:focus-visible {
+  outline: 2px solid var(--tier);
+  outline-offset: 2px;
+}
+
+.cabin-map__zone-code {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: var(--tier);
+}
+
+.cabin-map__zone-name {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cabin-map__seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Μία θέση: γεμάτη (χορηγός) ή άδεια (περίγραμμα) */
+.cabin-map__seat {
+  width: 11px;
+  height: 13px;
+  border-radius: 4px 4px 2px 2px;
+  border: 1px solid color-mix(in oklab, var(--tier) 70%, transparent);
+}
+
+.cabin-map__seat.is-taken {
+  background: var(--tier);
+  border-color: var(--tier);
+  box-shadow: 0 0 10px -2px var(--tier);
+}

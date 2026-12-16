@@ -135,7 +135,7 @@ export const hermesSection: UavSection = {
   theme: "thrust",
   kicker: "Fixed-wing UAV · 2011 → σήμερα",
   title: "HERMES",
-  text: "Από το 2011 σχεδιάζουμε μια οικογένεια ηλεκτρικών UAV. Κάθε γενιά χτίζει πάνω στην προηγούμενη.",
+  text: "Από το 2011 σχεδιάζουμε μια σειρά ηλεκτρικών UAV. Κάθε γενιά χτίζει πάνω στην προηγούμενη.",
   items: [
     {
       id: "hermes-viii",

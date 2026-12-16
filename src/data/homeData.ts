@@ -313,6 +313,8 @@ export const sponsorsMarqueeText = {
   id: SECTION_IDS.sponsors,
   pill: "SPONSORS",
   title: "Supported By",
+  /** Κουμπί δεξιά από τον τίτλο → σελίδα /sponsors. */
+  viewAll: { label: "All sponsors", href: "/sponsors" },
 };
 
 /// Ενιαία λίστα χορηγών (κρατάμε το πεδίο tier για τη μελλοντική σελίδα /sponsors)

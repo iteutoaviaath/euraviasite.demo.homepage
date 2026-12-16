@@ -115,6 +115,9 @@ export function SponsorsMarquee() {
           <span className="section-pill-title liquid-glass">{sponsorsMarqueeText.pill}</span>
           <h2>{sponsorsMarqueeText.title}</h2>
         </div>
+        <a href={sponsorsMarqueeText.viewAll.href} className="sponsors-view-all">
+          {sponsorsMarqueeText.viewAll.label}
+        </a>
       </div>
 
       <SponsorRow items={topRow} direction="left" />

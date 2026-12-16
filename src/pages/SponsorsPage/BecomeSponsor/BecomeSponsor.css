@@ -1,0 +1,322 @@
+/* BecomeSponsor — φόρμα "Γίνε χορηγός" σε στυλ check-in (μόνο UI, δεν στέλνει ακόμα). */
+
+.become-sponsor {
+  padding: 4rem 1.25rem 6rem;
+  scroll-margin-top: 4rem;
+}
+
+.become-sponsor__inner {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .become-sponsor__inner {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .become-sponsor__intro {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+.become-sponsor__title {
+  margin-top: 0.75rem;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+@media (min-width: 640px) {
+  .become-sponsor__title {
+    font-size: 3rem;
+  }
+}
+
+.become-sponsor__text {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+/* ---------- Διακοσμητικό εισιτήριο ---------- */
+
+.become-sponsor__ticket {
+  margin-top: 2rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--thrust) 14%, transparent), transparent 55%),
+    color-mix(in oklab, var(--background) 70%, transparent);
+}
+
+.become-sponsor__route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.become-sponsor__code {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.become-sponsor__city {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+}
+
+/* Η διακεκομμένη διαδρομή με το αεροπλανάκι στη μέση */
+.become-sponsor__path {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  color: var(--thrust);
+}
+
+.become-sponsor__path::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 2px dashed oklch(1 0 0 / 0.18);
+}
+
+.become-sponsor__path svg {
+  position: relative;
+  padding: 0 0.4rem;
+  box-sizing: content-box;
+  background: oklch(0.17 0.04 261);
+}
+
+.become-sponsor__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 2px dashed oklch(1 0 0 / 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.become-sponsor__meta strong {
+  margin-left: 0.35rem;
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+/* ---------- Φόρμα ---------- */
+
+.sponsor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 65%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+@media (min-width: 640px) {
+  .sponsor-form {
+    padding: 2.25rem;
+  }
+}
+
+.sponsor-form__grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .sponsor-form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sponsor-form__wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.sponsor-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sponsor-form__label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.sponsor-form__optional {
+  letter-spacing: 0.08em;
+  text-transform: none;
+  opacity: 0.7;
+}
+
+.sponsor-form__input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--input);
+  background: oklch(1 0 0 / 0.03);
+  color: var(--foreground);
+  font-size: 0.95rem;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sponsor-form__input::placeholder {
+  color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+
+.sponsor-form__input:focus {
+  outline: none;
+  border-color: var(--thrust);
+  background: oklch(1 0 0 / 0.05);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--thrust) 22%, transparent);
+}
+
+.sponsor-form__textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+/* Επιλογή κατηγορίας: "θέσεις" σαν chips */
+.sponsor-form__tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sponsor-form__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sponsor-form__chip {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Το πραγματικό radio μένει προσβάσιμο αλλά αόρατο */
+.sponsor-form__chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sponsor-form__chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Κουκκίδα στο χρώμα της κατηγορίας */
+.sponsor-form__chip span::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--tier);
+}
+
+.sponsor-form__chip:hover span {
+  border-color: color-mix(in oklab, var(--tier) 60%, transparent);
+  color: var(--foreground);
+}
+
+.sponsor-form__chip input:checked + span {
+  border-color: var(--tier);
+  background: color-mix(in oklab, var(--tier) 16%, transparent);
+  color: var(--foreground);
+}
+
+.sponsor-form__chip input:focus-visible + span {
+  outline: 2px solid var(--tier);
+  outline-offset: 2px;
+}
+
+.sponsor-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.sponsor-form__submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  background: var(--gradient-thrust);
+  color: var(--primary-foreground);
+  font-weight: 700;
+  box-shadow: var(--shadow-glow-thrust);
+  transition: transform 0.2s ease;
+}
+
+.sponsor-form__submit:hover {
+  transform: translateY(-2px);
+}
+
+.sponsor-form__submit:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+.sponsor-form__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex: 1 1 16rem;
+  font-size: 0.88rem;
+  color: var(--muted-foreground);
+}
+
+.sponsor-form__notice:empty {
+  display: none;
+}
+
+.sponsor-form__mail {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

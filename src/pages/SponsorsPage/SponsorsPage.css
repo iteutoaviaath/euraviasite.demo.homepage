@@ -1,0 +1,5 @@
+/* SponsorsPage — το "κέλυφος" της σελίδας /sponsors. */
+.sponsors-page {
+  position: relative;
+  overflow-x: hidden;
+}

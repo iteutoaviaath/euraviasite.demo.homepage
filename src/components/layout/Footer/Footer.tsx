@@ -1,4 +1,4 @@
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, PlaneTakeoff } from "lucide-react";
 
 import { EuroaviaLogo } from "@/components/common/EuroaviaLogo/EuroaviaLogo";
 import { footerData, SECTION_IDS, type FooterLink, type Lang } from "@/data/siteData";
@@ -25,7 +25,7 @@ function FooterLinkItem({ link, lang }: { link: FooterLink; lang: Lang }) {
 
 export function Footer({ lang = "en" }: FooterProps) {
   const currentYear = new Date().getFullYear();
-  const { navigation, organization, contact, community, socials, legal } = footerData;
+  const { navigation, sponsorCta, organization, contact, community, socials, legal } = footerData;
 
   return (
     <footer id={SECTION_IDS.contact} data-theme="light" className="ea-footer text-white">
@@ -43,6 +43,12 @@ export function Footer({ lang = "en" }: FooterProps) {
             </a>
             <span className="ea-footer-brand-title">{footerData.brandTitle}</span>
             <p className="ea-footer-brand-sub">{footerData.brandSubtitle}</p>
+
+            {/* "Γίνε χορηγός": διακριτικό κουμπί → φόρμα της σελίδας /sponsors */}
+            <a href={sponsorCta.href} className="ea-footer-cta-btn">
+              <PlaneTakeoff className="w-3.5 h-3.5" aria-hidden />
+              {sponsorCta.label[lang]}
+            </a>
           </div>
 
           {/* 2. COLUMN 1: NAVIGATION */}

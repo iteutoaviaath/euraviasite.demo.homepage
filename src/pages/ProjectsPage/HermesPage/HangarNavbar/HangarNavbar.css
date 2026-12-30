@@ -145,11 +145,11 @@
 }
 
 .hermes3d .xray-btn.active {
-  background: #9333ea;
-  color: var(--bg-deep);
-  border-color: #9333ea;
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
   font-weight: 600;
-  box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 25px rgba(37, 99, 235, 0.45);
 }
 
 /* =========================================

@@ -22,7 +22,7 @@
 
 .hermes3d .card:hover {
   background: var(--panel-bg-hover, rgba(15, 23, 42, 0.45));
-  border-color: var(--border-active, rgba(168, 85, 247, 0.45));
+  border-color: var(--border-active, rgba(37, 99, 235, 0.45));
   box-shadow: 0 45px 85px rgba(0, 0, 0, 0.68);
   transform: translateY(0px) scale(1.02);
 }

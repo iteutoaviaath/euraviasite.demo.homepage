@@ -113,9 +113,21 @@ export const HERMES3D_SECTIONS: Hermes3dSection[] = [
     ],
   },
   {
+    id: "sec-payload",
+    align: "right",
+    tag: "06 // AIR CARGO CHALLENGE 2025",
+    title: "Payload Mission",
+    description:
+      "Ο Hermes VIII συμμετείχε στον διαγωνισμό Air Cargo Challenge 2025, όπου στόχος ήταν η μεταφορά όσο το δυνατόν περισσότερων κουτιών. Το καπάκι της ατράκτου ανοίγει και αποκαλύπτει τη θήκη φορτίου.",
+    specs: [
+      { label: "COMPETITION", val: "Air Cargo Challenge 2025" },
+      { label: "OBJECTIVE", val: "Max cans carried" },
+    ],
+  },
+  {
     id: "sec-outro",
     align: "center",
-    tag: "06 // READY FOR TAKE-OFF",
+    tag: "07 // READY FOR TAKE-OFF",
     title: "Reassembly & Flight Readiness",
     description: "Το αεροσκάφος επανασυναρμολογείται πλήρως και παίρνει θέση απογείωσης.",
     specs: [],

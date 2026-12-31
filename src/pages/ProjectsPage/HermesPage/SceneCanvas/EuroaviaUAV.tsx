@@ -112,11 +112,7 @@ const AVIONICS = {
   lineOpacity: 0.35, // οι γραμμές του σκελετού, πιο αχνές από το X-RAY
 };
 
-// Ακολούθηση ποντικιού: "ζώνη ηρεμίας" γύρω από το αεροσκάφος (μονάδες σκηνής) και
-// πόσα δευτερόλεπτα μετά την έξοδο από αυτήν ξαναρχίζει να ακολουθεί
-const FOLLOW_MARGIN = 0.25;
-const FOLLOW_RESUME_DELAY = 0.6;
-// Πόσο γυρίζει (rad) προς το ποντίκι και πόσο γρήγορα
+// Ακολούθηση ποντικιού: πόσο γυρίζει (rad) προς το ποντίκι και πόσο γρήγορα
 const FOLLOW = {
   yaw: Math.PI / 24, // δεξιά-αριστερά: ±7.5°
   pitch: Math.PI / 60, // πάνω-κάτω: ±3° (μεγαλύτερο το "ξαπλώνει" στην κόψη)
@@ -437,8 +433,7 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
     return r;
   }, []);
   const pointerNdc = useRef(new THREE.Vector2(9, 9)); // 9 = εκτός οθόνης
-  const hoverState = useRef({ on: false, lastHit: -1, lastNear: -1, frame: 0 });
-  const nearBox = useMemo(() => new THREE.Box3(), []);
+  const hoverState = useRef({ on: false, lastHit: -1, frame: 0 });
   const hoverTargets = useMemo(() => {
     const list: THREE.Object3D[] = [];
     [
@@ -525,19 +520,11 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
     if (hs.frame % 3 === 0) {
       const p = pointerNdc.current;
       let hit = false;
-      let near = false;
       if (!dead && Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1) {
         raycaster.setFromCamera(p, camera);
         hit = raycaster.intersectObjects(hoverTargets, false).length > 0;
-        // "Κοντά" στο αεροσκάφος: μέσα σε λίγο φουσκωμένα κουτιά γύρω από κάθε κομμάτι
-        near =
-          hit ||
-          hoverTargets.some((o) =>
-            raycaster.ray.intersectsBox(nearBox.setFromObject(o).expandByScalar(FOLLOW_MARGIN)),
-          );
       }
       const now = state.clock.elapsedTime;
-      if (near) hs.lastNear = now;
       if (hit) {
         hs.lastHit = now;
         if (!hs.on) {
@@ -550,16 +537,15 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
       }
     }
 
-    // Το αεροσκάφος "ακολουθεί" απαλά το ποντίκι μόνο όταν ο κέρσορας είναι μακριά του.
-    // Κοντά του παγώνει, αλλιώς κινείται κάτω από τον κέρσορα και το hover ανοιγοκλείνει.
+    // Το αεροσκάφος "ακολουθεί" απαλά το ποντίκι. Σταματά μόνο όσο είναι αναμμένο το
+    // hover X-RAY (κέρσορας πάνω του), αλλιώς κινείται κάτω από τον κέρσορα και αναβοσβήνει.
     // Η κλίση (pitch) είναι μικρή: με μεγάλη κλίση, όταν ο κέρσορας πήγαινε ψηλά, το
     // αεροσκάφος σήκωνε τη μύτη, η κάμερα το έβλεπε "στην κόψη" και έμοιαζε να τρελαίνεται.
-    const nearPlane = hs.on || state.clock.elapsedTime - hs.lastNear < FOLLOW_RESUME_DELAY;
     if (rootRef.current) {
       const p = pointerNdc.current;
       const onScreen = Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1;
       const root = rootRef.current;
-      if (!nearPlane && !dead) {
+      if (!hs.on && !dead) {
         // Εκτός οθόνης ή πάνω σε κάρτα/μενού: ήρεμη επιστροφή στην ουδέτερη θέση
         const targetYaw = onScreen ? p.x * FOLLOW.yaw : 0;
         const targetPitch = onScreen ? -p.y * FOLLOW.pitch : 0;

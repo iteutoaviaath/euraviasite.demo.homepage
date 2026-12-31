@@ -11,6 +11,8 @@ import { HERMES3D_SECTIONS, hermes3dLabels } from "@/data/hermes3dData";
 import { useIsMobile } from "../hooks/useIsMobile";
 
 import { debugState } from "./debugState";
+import { AvionicsHarness } from "./avionicsHarness";
+import { AVIONICS_PARTS } from "./avionicsLayout";
 import { isLabelVisible } from "./isLabelVisible";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -39,8 +41,8 @@ const DESKTOP_CAM: CamSet = {
   exploded: { position: { x: 4.6, y: 3.6, z: 6.8 }, target: { x: -0.5, y: 0.25, z: 0 } },
   wing: { position: { x: 1.3, y: 1.4, z: 3.7 }, target: { x: 2.3, y: 0.38, z: 0.3 } },
   body: { position: { x: -2.4, y: 1.7, z: -4.6 }, target: { x: 0.5, y: 0.15, z: -1.2 } },
-  // Προσωρινό: η μύτη/μπροστινή άτρακτος (θα το αποφασίσουμε μετά)
-  avionics: { position: { x: 2.2, y: 1.3, z: 3.6 }, target: { x: -0.6, y: 0.0, z: 1.2 } },
+  // Ηλεκτρολογικά: κοντινό στη μύτη (ESC, FC, μοτέρ), με τη μύτη στο δεξί μισό της οθόνης
+  avionics: { position: { x: -1.5, y: 1.5, z: 3.9 }, target: { x: -0.75, y: 0.0, z: 1.55 } },
   // Νέο βήμα φορτίου: όλο το αεροσκάφος από πάνω
   payload: { position: { x: -1.6, y: 7.6, z: -2.4 }, target: { x: -1.6, y: 0, z: 0.2 } },
   outro: { position: { x: 3.6, y: 2.4, z: 6.4 }, target: { x: 0, y: 1.2, z: 0.2 } },
@@ -101,6 +103,44 @@ const XRAY = {
   shellOpacity: 0.06, // κελύφη σχεδόν αόρατα
   canOpacity: 0.35, // τα κουτάκια μένουν να φαίνονται λίγο
 };
+
+// Βήμα ηλεκτρολογικών: το κέλυφος γίνεται διάφανο για να φαίνεται η καλωδίωση
+const AVIONICS = {
+  step: 4,
+  shellOpacity: 0.1,
+  canOpacity: 0.25,
+  lineOpacity: 0.35, // οι γραμμές του σκελετού, πιο αχνές από το X-RAY
+};
+
+// Ακολούθηση ποντικιού: "ζώνη ηρεμίας" γύρω από το αεροσκάφος (μονάδες σκηνής) και
+// πόσα δευτερόλεπτα μετά την έξοδο από αυτήν ξαναρχίζει να ακολουθεί
+const FOLLOW_MARGIN = 0.25;
+const FOLLOW_RESUME_DELAY = 0.6;
+// Πόσο γυρίζει (rad) προς το ποντίκι και πόσο γρήγορα
+const FOLLOW = {
+  yaw: Math.PI / 24, // δεξιά-αριστερά: ±7.5°
+  pitch: Math.PI / 60, // πάνω-κάτω: ±3° (μεγαλύτερο το "ξαπλώνει" στην κόψη)
+  speed: 2.5,
+};
+
+// =========================================================================
+// ΝΕΚΡΕΣ ΖΩΝΕΣ: περιοχές του καμβά όπου ο κέρσορας αγνοείται εντελώς
+// (το αεροσκάφος μένει ακίνητο εκεί που είναι και δεν ανάβει X-RAY).
+// Τιμές σε κλάσματα του καμβά: x 0 = αριστερά → 1 = δεξιά, y 0 = πάνω → 1 = κάτω.
+// steps (προαιρετικό): σε ποια βήματα ισχύει (0 = πρώτη κάρτα). Χωρίς steps = σε όλα.
+// Για να τις δεις πάνω στη σελίδα: άνοιξε τη σελίδα με ?deadzones στο τέλος του URL.
+// =========================================================================
+type DeadZone = { x0: number; y0: number; x1: number; y1: number; steps?: number[] };
+const DEAD_ZONES: DeadZone[] = [
+  // Πρώτο βήμα: η λωρίδα πάνω από το αεροσκάφος (κάτω από το μενού)
+  { x0: 0.4, y0: 0.12, x1: 1, y1: 0.36, steps: [0] },
+];
+
+// Είναι το σημείο (σε κλάσματα του καμβά) μέσα σε νεκρή ζώνη για αυτό το βήμα;
+const inDeadZone = (u: number, v: number, step: number) =>
+  DEAD_ZONES.some(
+    (z) => (!z.steps || z.steps.includes(step)) && u >= z.x0 && u <= z.x1 && v >= z.y0 && v <= z.y1,
+  );
 
 // Ένα βήμα scroll ανά κάρτα (σήμερα 7). Κάθε βήμα = 2 μονάδες χρόνου στο timeline.
 const STEP_COUNT = HERMES3D_SECTIONS.length;
@@ -397,7 +437,8 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
     return r;
   }, []);
   const pointerNdc = useRef(new THREE.Vector2(9, 9)); // 9 = εκτός οθόνης
-  const hoverState = useRef({ on: false, lastHit: -1, frame: 0 });
+  const hoverState = useRef({ on: false, lastHit: -1, lastNear: -1, frame: 0 });
+  const nearBox = useMemo(() => new THREE.Box3(), []);
   const hoverTargets = useMemo(() => {
     const list: THREE.Object3D[] = [];
     [
@@ -437,6 +478,35 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
     };
   }, [gl, setHovered]);
 
+  // Οπτικός έλεγχος των νεκρών ζωνών: μόνο με ?deadzones στο URL (κόκκινα πλαίσια)
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has("deadzones")) return;
+    const host = gl.domElement.parentElement;
+    if (!host) return;
+    const boxes = DEAD_ZONES.filter((z) => !z.steps || z.steps.includes(activeStep)).map((z) => {
+      const el = document.createElement("div");
+      Object.assign(el.style, {
+        position: "absolute",
+        left: `${z.x0 * 100}%`,
+        top: `${z.y0 * 100}%`,
+        width: `${(z.x1 - z.x0) * 100}%`,
+        height: `${(z.y1 - z.y0) * 100}%`,
+        border: "2px dashed #ef4444",
+        background: "rgba(239, 68, 68, 0.08)",
+        color: "#ef4444",
+        font: "12px monospace",
+        padding: "4px",
+        boxSizing: "border-box",
+        pointerEvents: "none",
+        zIndex: "50",
+      });
+      el.textContent = `DEAD ZONE (${z.x0}, ${z.y0}) → (${z.x1}, ${z.y1})`;
+      host.appendChild(el);
+      return el;
+    });
+    return () => boxes.forEach((el) => el.remove());
+  }, [gl, activeStep]);
+
   useFrame((state, delta) => {
     if (isPaused) return;
 
@@ -445,15 +515,29 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
 
     // Έλεγχος hover κάθε 3 καρέ (το BVH το κάνει φθηνό)
     const hs = hoverState.current;
+    // Κέρσορας μέσα σε νεκρή ζώνη: δεν γίνεται τίποτα (ούτε hover ούτε ακολούθηση)
+    const ptr = pointerNdc.current;
+    // Στο βήμα των ηλεκτρολογικών το κέλυφος είναι ήδη διάφανο: ούτε hover X-RAY ούτε
+    // ακολούθηση, ώστε η εικόνα να μένει σταθερή για να διαβάζεται
+    const avionicsView = activeStep === AVIONICS.step;
+    const dead = avionicsView || inDeadZone((ptr.x + 1) / 2, (1 - ptr.y) / 2, activeStep);
     hs.frame++;
     if (hs.frame % 3 === 0) {
       const p = pointerNdc.current;
       let hit = false;
-      if (Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1) {
+      let near = false;
+      if (!dead && Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1) {
         raycaster.setFromCamera(p, camera);
         hit = raycaster.intersectObjects(hoverTargets, false).length > 0;
+        // "Κοντά" στο αεροσκάφος: μέσα σε λίγο φουσκωμένα κουτιά γύρω από κάθε κομμάτι
+        near =
+          hit ||
+          hoverTargets.some((o) =>
+            raycaster.ray.intersectsBox(nearBox.setFromObject(o).expandByScalar(FOLLOW_MARGIN)),
+          );
       }
       const now = state.clock.elapsedTime;
+      if (near) hs.lastNear = now;
       if (hit) {
         hs.lastHit = now;
         if (!hs.on) {
@@ -466,30 +550,45 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
       }
     }
 
-    if (rootRef.current && !hs.on) {
-      const targetRotY = (state.pointer.x * Math.PI) / 14;
-      const targetRotX = -(state.pointer.y * Math.PI) / 18;
-      rootRef.current.rotation.y = THREE.MathUtils.lerp(
-        rootRef.current.rotation.y,
-        targetRotY,
-        0.05,
-      );
-      rootRef.current.rotation.x = THREE.MathUtils.lerp(
-        rootRef.current.rotation.x,
-        targetRotX,
-        0.05,
-      );
+    // Το αεροσκάφος "ακολουθεί" απαλά το ποντίκι μόνο όταν ο κέρσορας είναι μακριά του.
+    // Κοντά του παγώνει, αλλιώς κινείται κάτω από τον κέρσορα και το hover ανοιγοκλείνει.
+    // Η κλίση (pitch) είναι μικρή: με μεγάλη κλίση, όταν ο κέρσορας πήγαινε ψηλά, το
+    // αεροσκάφος σήκωνε τη μύτη, η κάμερα το έβλεπε "στην κόψη" και έμοιαζε να τρελαίνεται.
+    const nearPlane = hs.on || state.clock.elapsedTime - hs.lastNear < FOLLOW_RESUME_DELAY;
+    if (rootRef.current) {
+      const p = pointerNdc.current;
+      const onScreen = Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1;
+      const root = rootRef.current;
+      if (!nearPlane && !dead) {
+        // Εκτός οθόνης ή πάνω σε κάρτα/μενού: ήρεμη επιστροφή στην ουδέτερη θέση
+        const targetYaw = onScreen ? p.x * FOLLOW.yaw : 0;
+        const targetPitch = onScreen ? -p.y * FOLLOW.pitch : 0;
+        const k = 1 - Math.exp(-delta * FOLLOW.speed); // ίδια ταχύτητα σε κάθε fps
+        root.rotation.y = THREE.MathUtils.lerp(root.rotation.y, targetYaw, k);
+        root.rotation.x = THREE.MathUtils.lerp(root.rotation.x, targetPitch, k);
+      }
     }
 
     camera.lookAt(camTarget.current);
 
     // X-RAY "blueprint": τα κελύφη σχεδόν εξαφανίζονται και ανάβουν οι μπλε ακμές του σκελετού
+    // Στο βήμα των ηλεκτρολογικών: το ίδιο εφέ πιο ήπιο, για να φαίνεται η καλωδίωση
+    const isCan = (m: THREE.Material) => m === model.canMat;
     model.materials.forEach((m) => {
-      const target = !xrayMode ? 1 : m === model.canMat ? XRAY.canOpacity : XRAY.shellOpacity;
+      const target = xrayMode
+        ? isCan(m)
+          ? XRAY.canOpacity
+          : XRAY.shellOpacity
+        : avionicsView
+          ? isCan(m)
+            ? AVIONICS.canOpacity
+            : AVIONICS.shellOpacity
+          : 1;
       m.opacity = THREE.MathUtils.lerp(m.opacity, target, 0.08);
-      m.depthWrite = !xrayMode;
+      m.depthWrite = !xrayMode && !avionicsView;
     });
-    neonMat.opacity = THREE.MathUtils.lerp(neonMat.opacity, xrayMode ? 1 : 0, 0.08);
+    const lineTarget = xrayMode ? 1 : avionicsView ? AVIONICS.lineOpacity : 0;
+    neonMat.opacity = THREE.MathUtils.lerp(neonMat.opacity, lineTarget, 0.08);
     const showLines = neonMat.opacity > 0.01;
     neonLines.current.forEach((l) => (l.visible = showLines));
   });
@@ -529,7 +628,7 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
         exploded: 1.4, // 1: exploded view
         wing: 3.4, // 2: πτέρυγα
         body: 5.4, // 3: άτρακτος & ουρά
-        avionics: 7.4, // 4: avionics (προσωρινή λήψη)
+        avionics: 7.4, // 4: ηλεκτρολογικά (κοντινό στη μύτη)
         payload: 9.4, // 5: Air Cargo Challenge — από πάνω, ανοίγει η θήκη
         outro: 11.6, // 6: τέλος
       };
@@ -556,16 +655,20 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
       cam(coords.wing, T.wing);
       // Step 3: άτρακτος & ουρά
       cam(coords.body, T.body);
-      // Step 4: avionics
+      // Step 4: ηλεκτρολογικά — το αεροσκάφος ξαναγίνεται ολόκληρο (για να "κλείνουν" τα
+      // καλώδια προς τα servo των πτερύγων) και η κάμερα πάει κοντά στη μύτη
+      tl.to(wingPos.position, { x: 0, y: 0, ...io }, T.avionics)
+        .to(wingNeg.position, { x: 0, y: 0, ...io }, T.avionics)
+        .to(motor.position, { z: 0, ...io }, T.avionics)
+        .to(prop.position, { z: 0, ...io }, T.avionics);
       cam(coords.avionics, T.avionics);
 
-      // Step 5: φορτίο — το αεροσκάφος ξαναγίνεται ολόκληρο, η κάμερα πάει από πάνω,
+      // Step 5: φορτίο — η κάμερα πάει από πάνω,
       // μετά το καπάκι ανοίγει σαν πόρτα και τα κουτάκια βγαίνουν ένα-ένα
-      tl.to(wingPos.position, { x: 0, y: 0, ...io }, T.payload)
-        .to(wingNeg.position, { x: 0, y: 0, ...io }, T.payload)
-        .to(motor.position, { z: 0, ...io }, T.payload)
-        .to(prop.position, { z: 0, ...io }, T.payload);
       cam(coords.payload, T.payload);
+      // Τα κουτάκια έχουν δική τους αρχική θέση (από τη συμπίεση του μοντέλου), γι' αυτό
+      // ανεβαίνουν ΣΧΕΤΙΚΑ με αυτήν και επιστρέφουν ακριβώς εκεί — όχι στο y = 0.
+      const canBaseY = model.cans.map((can) => can.position.y);
       const open = T.payload + 1.0;
       tl.to(cover.rotation, { z: PAYLOAD.coverOpen, duration: 0.8, ease: "power2.inOut" }, open);
       model.cans.forEach((can, i) => {
@@ -573,7 +676,7 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
           can.position,
           {
             // κλιμακωτό ύψος μέσα σε κάθε τριάδα
-            y: PAYLOAD.canLift + (i % 3) * PAYLOAD.canSpread,
+            y: (canBaseY[i] ?? 0) + PAYLOAD.canLift + (i % 3) * PAYLOAD.canSpread,
             duration: 0.6,
             ease: "power2.out",
           },
@@ -583,7 +686,7 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
 
       // Step 6: τέλος — η θήκη κλείνει, η κάμερα στη λήψη κλεισίματος
       tl.to(cover.rotation, { z: 0, ...io }, T.outro);
-      model.cans.forEach((can) => tl.to(can.position, { y: 0, ...io }, T.outro));
+      model.cans.forEach((can, i) => tl.to(can.position, { y: canBaseY[i] ?? 0, ...io }, T.outro));
       cam(coords.outro, T.outro);
 
       // Συνολική διάρκεια = κάρτες × 2
@@ -631,13 +734,6 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
                 text={hermes3dLabels.vTail.text}
                 distanceFactor={6}
               />
-              <HudLabel
-                position={[0, 0.2, 0.75]}
-                visible={isLabelVisible(isMobile, activeStep, 4)}
-                title={hermes3dLabels.avionics.title}
-                text={hermes3dLabels.avionics.text}
-                distanceFactor={4}
-              />
             </group>
 
             {/* ΚΑΠΑΚΙ ΘΗΚΗΣ ΦΟΡΤΙΟΥ */}
@@ -676,6 +772,31 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
                 distanceFactor={6}
               />
             </group>
+
+            {/* ΗΛΕΚΤΡΟΛΟΓΙΚΑ: εξαρτήματα + καλωδίωση (βήμα avionics) */}
+            <AvionicsHarness visible={activeStep === AVIONICS.step} />
+            <HudLabel
+              position={[
+                AVIONICS_PARTS.fc.at[0],
+                AVIONICS_PARTS.fc.at[1] + 0.05,
+                AVIONICS_PARTS.fc.at[2],
+              ]}
+              visible={activeStep === AVIONICS.step}
+              title={hermes3dLabels.flightController.title}
+              text={hermes3dLabels.flightController.text}
+              distanceFactor={4}
+            />
+            <HudLabel
+              position={[
+                AVIONICS_PARTS.esc.at[0],
+                AVIONICS_PARTS.esc.at[1] + 0.05,
+                AVIONICS_PARTS.esc.at[2],
+              ]}
+              visible={activeStep === AVIONICS.step}
+              title={hermes3dLabels.esc.title}
+              text={hermes3dLabels.esc.text}
+              distanceFactor={4}
+            />
 
             {/* ΚΙΝΗΤΗΡΑΣ & ΕΛΙΚΑΣ */}
             <group ref={motorRef}>{part(model.parts.Motor)}</group>

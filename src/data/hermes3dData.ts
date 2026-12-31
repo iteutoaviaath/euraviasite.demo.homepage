@@ -31,7 +31,8 @@ export const hermes3dText = {
 /* ---------- Ετικέτες πάνω στο 3D μοντέλο (HUD) ---------- */
 export const hermes3dLabels = {
   monocoque: { title: "CFRP MONOCOQUE", text: "Vacuum Infused Carbon Shell" },
-  avionics: { title: "AVIONICS & RF CORE", text: "433MHz LoRa / Pixhawk / DSP" },
+  flightController: { title: "Flight Controller", text: "κεντρικός υπολογιστής" },
+  esc: { title: "ESC", text: "ελεγκτής στροφών" },
   portWing: { title: "PORT HIGH-LIFT WING", text: "Laser-Cut Ribs & Carbon Spar" },
   starboardWing: { title: "STARBOARD HIGH-LIFT WING", text: "Laser-Cut Ribs & Carbon Spar" },
   vTail: { title: "V-TAIL EMPENNAGE", text: "Pitch & Yaw Stabilization" },

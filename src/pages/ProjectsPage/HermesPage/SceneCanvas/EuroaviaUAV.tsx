@@ -796,5 +796,4 @@ export function EuroaviaUAV({ xrayMode, setHovered, activeStep, setActiveStep }:
     </group>
   );
 }
-
 useGLTF.preload(hermesModelUrl, false, true);
